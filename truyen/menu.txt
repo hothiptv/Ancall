@@ -1,0 +1,65 @@
+name = "Tên Truyện Của Bạn"
+anht = "https://via.placeholder.com/300x180"
+
+mota {
+Đây là truyện ngắn có thể xuống dòng hoặc viết liền không khoảng trắng siêu dài để test tự động rút dòng và bấm xem full nhé.
+}
+
+tacgia = "Tên tác giả"
+age = 01/01/2010
+motahoso {
+Đây là đoạn giới thiệu của tôi
+Có thể xuống dòng thoải mái.
+}
+date = 17/12/2026
+canhbao = "Vui lòng không re-up hoặc đánh cắp nội dung dưới mọi hình thức."
+anh = "https://via.placeholder.com/150"
+
+tab = "SS 1";"ss1";"17/12/2026"
+tab = "SS 2";"ss2";"20/12/2026"
+
+
+tap = "Tập 1" {
+ten: "Khởi đầu hành trình"
+idtab: "ss1"
+mota {
+Đây là tập 1 rất hay - có thể xuống dòng. Bấm nút xem mô tả sẽ mở bảng đọc trọn vẹn mô tả của tập này.
+}
+id: "tap1"
+link: "tap1.txt"
+date: 17/12/2026
+}
+
+tap = "Tập 1" {
+ten: "Khởi đầu hành trình"
+idtab: "ss1"
+mota {
+Đây là tập 1 rất hay - có thể xuống dòng. Bấm nút xem mô tả sẽ mở bảng đọc trọn vẹn mô tả của tập này.
+}
+id: "tap1"
+link: "tap1.txt"
+date: 17/12/2026
+}
+
+
+
+tap = "Tập 2" {
+ten: "Bí mật hé lộ"
+idtab: "ss2"
+mota {
+Tập này thuộc SS 2 và có bật chế độ đếm ngược thời gian mở khóa.
+}
+id: "tap2"
+link: "tap2.txt"
+date: 20/12/2026
+dateon: 20/12/2026/0:00
+}
+
+trang cá nhân:
+facebook: "https://facebook.com";"Facebook Của Tôi"
+youtube: "https://youtube.com";"Kênh YouTube"
+more: "TikTok";"https://tiktok.com","TikTok Official";"https://via.placeholder.com/40"
+
+font {
+f: "hi";"hi"
+}

@@ -12,7 +12,7 @@ Mình là Nguyễn Trọng An:)
 }
 date = 17/12/2026
 canhbao = "Vui lòng không re-up hoặc đánh cắp nội dung dưới mọi hình thức."
-anh = "truyen/IMG_20261217_171551.jpg "
+anh = "https://raw.githubusercontent.com/hothiptv/Ancall/main/truyen/IMG_20261217_171551.jpg"
 
 tab = "Phần 1";"ss1";"17/12/2026"
 

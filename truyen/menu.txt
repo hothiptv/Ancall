@@ -1,5 +1,5 @@
 name = "Trụ Chuyên"
-anht = "https://via.placeholder.com/300x180"
+anht = "https://raw.githubusercontent.com/hothiptv/Ancall/main/truyen/1797568641311.png "
 
 mota {
 Đây là Truyện Trụ Chuyên, kịch bản riêng và đời sống

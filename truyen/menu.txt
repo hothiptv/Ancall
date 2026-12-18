@@ -20,7 +20,7 @@ tap = "Tập 1" {
 ten: "Nhận Nuôi Từ Giếng"
 idtab: "ss1"
 mota {
-Đây là tạp đầu tiên của Trụ Chuyên, nói về một đứa con bị mẹ ruột bỏ xuống sông, và được người khác nuôi nấng
+Đây là tập đầu tiên của Trụ Chuyên, nói về một đứa con bị mẹ ruột bỏ xuống sông, và được người khác nuôi nấng
 }
 id: "tap1"
 link: "tap1.txt"

@@ -142,7 +142,7 @@
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    touch-action: manipulation;
+    touch-action: pan-y pinch-zoom;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
@@ -202,7 +202,6 @@
     transform: scale(0.955) !important;
   }
 
-  /* Tối -> mờ dần rõ ra trước khi giao diện stagger xuất hiện */
   .intro-curtain {
     position: fixed;
     inset: 0;
@@ -254,7 +253,6 @@
     animation-delay: var(--ui-delay, 520ms);
   }
 
-  /* Stagger theo chữ/từ nội dung truyện — chỉ chạy khi .stagger-ready được gắn sau khi UI hiện xong */
   @keyframes wordStaggerIn {
     0% {
       opacity: 0;
@@ -277,9 +275,11 @@
     animation-delay: var(--w-delay, 0ms);
   }
 
-  /* Thanh kéo nhỏ gọn, hiện khi chạm/kéo, thả ra 2s biến mất dần; chỉ ấn giữ thanh kéo mới di chuyển */
+  /* Sửa cốt lõi: khóa overflow & touch-action đúng chuẩn cho vùng cuộn lồng nhau trên mobile */
   .custom-scroll-host {
     position: relative;
+    overflow: hidden;
+    min-height: 0;
   }
 
   .custom-scroll-viewport {
@@ -291,6 +291,7 @@
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
+    overscroll-behavior: contain;
   }
 
   .custom-scroll-viewport::-webkit-scrollbar {
@@ -314,7 +315,6 @@
 
   .mini-scrollbar-track.visible {
     opacity: 1;
-    pointer-events: none;
     transition: opacity 0.16s ease;
   }
 
@@ -351,7 +351,7 @@
     cursor: grabbing;
   }
 
-  /* Mobile layout (< 768px) */
+  /* Mobile layout (< 768px): ưu tiên cuộn mượt cả trang lẫn khung đọc */
   .app {
     width: 100%;
     max-width: 540px;
@@ -359,7 +359,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    padding: 16px 14px 24px;
+    padding: 16px 14px 28px;
     gap: 14px;
   }
 
@@ -512,7 +512,7 @@
   }
 
   .reader-body-card {
-    flex: 1;
+    flex: 1 1 auto;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 24px;
@@ -520,7 +520,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 320px;
+    min-height: 420px;
   }
 
   .reader-stats-bar {
@@ -540,16 +540,17 @@
   }
 
   .reader-scroll-area {
-    flex: 1;
-    min-height: 260px;
-    max-height: 62dvh;
+    flex: 1 1 auto;
+    height: 62dvh;
+    min-height: 360px;
+    max-height: 72dvh;
     background-color: var(--bg-main);
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
   }
 
   .reader-scroll-viewport {
-    padding: 14px 18px 14px 14px;
+    padding: 14px 18px 24px 14px;
   }
 
   .reader-content {
@@ -625,11 +626,12 @@
     }
 
     .reader-scroll-area {
-      max-height: 66dvh;
+      height: 66dvh;
+      max-height: 74dvh;
     }
 
     .reader-scroll-viewport {
-      padding: 18px 22px 18px 18px;
+      padding: 18px 22px 24px 18px;
     }
   }
 
@@ -701,17 +703,17 @@
     }
 
     .reader-scroll-area {
+      height: auto;
       max-height: none;
       flex: 1;
       min-height: 0;
     }
 
     .reader-scroll-viewport {
-      padding: 18px 24px 18px 20px;
+      padding: 18px 24px 24px 20px;
     }
   }
 
-  /* Modal cố định 1 kích thước, không có thanh kéo ngoài, chỉ nội dung chức năng bên trong mới cuộn */
   @keyframes backdropFadeIn {
     0% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
     100% { opacity: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -723,36 +725,18 @@
   }
 
   @keyframes modalPopIn {
-    0% {
-      opacity: 0;
-      transform: translateY(18px) scale(0.96);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   @keyframes modalPopOut {
-    0% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(14px) scale(0.96);
-    }
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(14px) scale(0.96); }
   }
 
   @keyframes modalStaggerItem {
-    0% {
-      opacity: 0;
-      transform: translateY(10px) scale(0.98);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .modal-backdrop {
@@ -1204,7 +1188,6 @@
       <button type="button" class="settings-tab-btn light-glass pressable" data-stab="text">Chữ</button>
     </div>
 
-    <!-- Tab Theme -->
     <div class="settings-panel active" id="spanel-theme">
       <div class="custom-scroll-host" style="flex:1; min-height:0;">
         <div class="custom-scroll-viewport panel-inner-scroll" id="themePanelViewport">
@@ -1254,7 +1237,6 @@
       </div>
     </div>
 
-    <!-- Tab Phông chữ -->
     <div class="settings-panel" id="spanel-font">
       <div class="custom-scroll-host" style="flex:1; min-height:0;">
         <div class="custom-scroll-viewport panel-inner-scroll" id="fontPanelViewport">
@@ -1279,7 +1261,6 @@
       </div>
     </div>
 
-    <!-- Tab Chữ -->
     <div class="settings-panel" id="spanel-text">
       <div class="custom-scroll-host" style="flex:1; min-height:0;">
         <div class="custom-scroll-viewport panel-inner-scroll" id="textPanelViewport">
@@ -1362,14 +1343,8 @@
   const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
   const BUILTIN_FONTS = [
-    {
-      name: 'Mặc định hệ thống',
-      css: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-    },
-    {
-      name: 'Cổ điển (Serif)',
-      css: 'Georgia, "Times New Roman", serif'
-    }
+    { name: 'Mặc định hệ thống', css: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' },
+    { name: 'Cổ điển (Serif)', css: 'Georgia, "Times New Roman", serif' }
   ];
 
   const DEFAULT_FONT = BUILTIN_FONTS[0].css;
@@ -1389,77 +1364,50 @@
     try {
       const list = JSON.parse(localStorage.getItem(CUSTOM_FONTS_KEY) || '[]');
       return Array.isArray(list) ? list.filter((item) => item && item.name && item.css) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   }
 
   let customFonts = loadCustomFonts();
-
-  function saveCustomFonts() {
-    localStorage.setItem(CUSTOM_FONTS_KEY, JSON.stringify(customFonts));
-  }
+  function saveCustomFonts() { localStorage.setItem(CUSTOM_FONTS_KEY, JSON.stringify(customFonts)); }
 
   function loadReaderPrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem(READER_PREF_KEY) || '{}');
       return { ...defaultPrefs, ...saved };
-    } catch {
-      return { ...defaultPrefs };
-    }
+    } catch { return { ...defaultPrefs }; }
   }
 
   let readerPrefs = loadReaderPrefs();
-
-  function saveReaderPrefs() {
-    localStorage.setItem(READER_PREF_KEY, JSON.stringify(readerPrefs));
-  }
+  function saveReaderPrefs() { localStorage.setItem(READER_PREF_KEY, JSON.stringify(readerPrefs)); }
 
   function buildTextStrokeShadow(enabled, color) {
     if (!enabled) return 'none';
     const c = color || '#000000';
     return [
-      `-1px -1px 0 ${c}`,
-      ` 0   -1px 0 ${c}`,
-      ` 1px -1px 0 ${c}`,
-      `-1px  0   0 ${c}`,
-      ` 1px  0   0 ${c}`,
-      `-1px  1px 0 ${c}`,
-      ` 0    1px 0 ${c}`,
-      ` 1px  1px 0 ${c}`
+      `-1px -1px 0 ${c}`, `0 -1px 0 ${c}`, `1px -1px 0 ${c}`,
+      `-1px 0 0 ${c}`, `1px 0 0 ${c}`,
+      `-1px 1px 0 ${c}`, `0 1px 0 ${c}`, `1px 1px 0 ${c}`
     ].join(', ');
   }
 
   const customScrollControllers = [];
-
-  function syncAllScrollbars() {
-    customScrollControllers.forEach((ctrl) => ctrl.sync());
-  }
+  function syncAllScrollbars() { customScrollControllers.forEach((ctrl) => ctrl.sync()); }
 
   function renderFontList() {
     const listEl = document.getElementById('fontOptionList');
     if (!listEl) return;
     listEl.innerHTML = '';
-
     const activeFont = readerPrefs.font || DEFAULT_FONT;
 
     BUILTIN_FONTS.forEach((f) => {
       const item = document.createElement('div');
       item.className = 'font-choice-item';
-
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'font-choice-btn pressable' + (f.css === activeFont ? ' active' : '');
       btn.style.fontFamily = f.css;
-      btn.innerHTML = `
-        <span class="font-choice-name">${f.name}</span>
-        <span class="font-choice-sample">Đọc truyện mượt mà — 123456</span>
-      `;
-      btn.onclick = () => {
-        readerPrefs.font = f.css;
-        saveReaderPrefs();
-        applyReaderPrefs();
-      };
+      btn.innerHTML = `<span class="font-choice-name">${f.name}</span><span class="font-choice-sample">Đọc truyện mượt mà — 123456</span>`;
+      btn.onclick = () => { readerPrefs.font = f.css; saveReaderPrefs(); applyReaderPrefs(); };
       item.appendChild(btn);
       listEl.appendChild(item);
     });
@@ -1467,20 +1415,12 @@
     customFonts.forEach((f, idx) => {
       const item = document.createElement('div');
       item.className = 'font-choice-item';
-
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'font-choice-btn pressable' + (f.css === activeFont ? ' active' : '');
       btn.style.fontFamily = f.css;
-      btn.innerHTML = `
-        <span class="font-choice-name">${f.name} (Thủ công)</span>
-        <span class="font-choice-sample">Đọc truyện mượt mà — 123456</span>
-      `;
-      btn.onclick = () => {
-        readerPrefs.font = f.css;
-        saveReaderPrefs();
-        applyReaderPrefs();
-      };
+      btn.innerHTML = `<span class="font-choice-name">${f.name} (Thủ công)</span><span class="font-choice-sample">Đọc truyện mượt mà — 123456</span>`;
+      btn.onclick = () => { readerPrefs.font = f.css; saveReaderPrefs(); applyReaderPrefs(); };
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
@@ -1491,13 +1431,9 @@
         const removedCss = customFonts[idx].css;
         customFonts.splice(idx, 1);
         saveCustomFonts();
-        if (readerPrefs.font === removedCss) {
-          readerPrefs.font = DEFAULT_FONT;
-          saveReaderPrefs();
-        }
+        if (readerPrefs.font === removedCss) { readerPrefs.font = DEFAULT_FONT; saveReaderPrefs(); }
         applyReaderPrefs();
       };
-
       item.appendChild(btn);
       item.appendChild(delBtn);
       listEl.appendChild(item);
@@ -1517,7 +1453,6 @@
     root.style.setProperty('--reader-align', readerPrefs.align || 'left');
 
     renderFontList();
-
     document.getElementById('toggleBoldBtn').classList.toggle('active', Boolean(readerPrefs.bold));
     document.getElementById('toggleItalicBtn').classList.toggle('active', Boolean(readerPrefs.italic));
 
@@ -1526,9 +1461,7 @@
     strokeBtn.textContent = readerPrefs.strokeEnabled ? 'Bật' : 'Tắt';
 
     const strokePicker = document.getElementById('strokeColorPicker');
-    if (strokePicker && /^#[0-9a-fA-F]{6}$/.test(readerPrefs.strokeColor || '')) {
-      strokePicker.value = readerPrefs.strokeColor;
-    }
+    if (strokePicker && /^#[0-9a-fA-F]{6}$/.test(readerPrefs.strokeColor || '')) strokePicker.value = readerPrefs.strokeColor;
 
     document.querySelectorAll('#strokePalette .color-swatch').forEach((swatch) => {
       const swColor = (swatch.getAttribute('data-stroke') || '').toLowerCase();
@@ -1537,9 +1470,7 @@
     });
 
     const zoomInput = document.getElementById('zoomPercentInput');
-    if (document.activeElement !== zoomInput) {
-      zoomInput.value = clampedZoom;
-    }
+    if (document.activeElement !== zoomInput) zoomInput.value = clampedZoom;
 
     document.querySelectorAll('#alignButtons .style-toggle-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-align') === readerPrefs.align);
@@ -1559,11 +1490,8 @@
 
   function applyThemeMode(mode) {
     localStorage.setItem(THEME_KEY, mode);
-    if (mode === 'system') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', mode);
-    }
+    if (mode === 'system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', mode);
     document.querySelectorAll('.theme-choice-card').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === mode);
     });
@@ -1575,42 +1503,29 @@
     if (getSavedThemeMode() === 'system') applyThemeMode('system');
   });
 
-  /* Chờ UI hiện xong mới cho phép stagger chữ chạy */
-  // UI body card có animation-delay: 640ms + duration: 480ms -> ~1120ms
   const UI_SETTLE_TIME_MS = 1120;
   const pageStartTime = performance.now();
   let uiSettled = false;
-
   const uiSettledPromise = new Promise((resolve) => {
     const remaining = Math.max(0, UI_SETTLE_TIME_MS - (performance.now() - pageStartTime));
-    setTimeout(() => {
-      uiSettled = true;
-      resolve();
-    }, remaining);
+    setTimeout(() => { uiSettled = true; resolve(); }, remaining);
   });
 
   function triggerContentStaggerWhenReady(container) {
     if (!container) return;
     container.classList.remove('stagger-ready');
-
     const startNow = () => {
       requestAnimationFrame(() => {
         container.classList.add('stagger-ready');
         syncAllScrollbars();
       });
     };
-
-    if (uiSettled) {
-      startNow();
-    } else {
-      uiSettledPromise.then(startNow);
-    }
+    if (uiSettled) startNow();
+    else uiSettledPromise.then(startNow);
   }
 
-  /* Thanh kéo nhỏ gọn: hiện khi chạm/kéo, thả ra 2s biến mất dần; chỉ ấn giữ thanh kéo mới kéo nội dung */
   function attachMiniScrollbar(viewportEl, trackEl, thumbEl) {
     if (!viewportEl || !trackEl || !thumbEl) return null;
-
     let hideTimer = null;
     let isDragging = false;
     let dragStartY = 0;
@@ -1621,11 +1536,7 @@
       trackEl.classList.add('visible');
       if (hideTimer) clearTimeout(hideTimer);
       if (!isDragging) {
-        hideTimer = setTimeout(() => {
-          if (!isDragging) {
-            trackEl.classList.remove('visible');
-          }
-        }, 2000);
+        hideTimer = setTimeout(() => { if (!isDragging) trackEl.classList.remove('visible'); }, 2000);
       }
     }
 
@@ -1633,49 +1544,29 @@
       const scrollH = viewportEl.scrollHeight;
       const clientH = viewportEl.clientHeight;
       const maxScroll = Math.max(0, scrollH - clientH);
-
       if (maxScroll <= 2 || clientH <= 0) {
         trackEl.classList.remove('has-overflow');
         trackEl.classList.remove('visible');
         return;
       }
-
       trackEl.classList.add('has-overflow');
       const trackH = Math.max(20, trackEl.clientHeight);
       const ratio = clientH / scrollH;
       const thumbH = Math.max(26, Math.min(trackH - 4, Math.round(trackH * ratio)));
       const maxThumbTop = Math.max(0, trackH - thumbH);
-      const scrollRatio = viewportEl.scrollTop / maxScroll;
-      const thumbTop = Math.round(scrollRatio * maxThumbTop);
-
+      const thumbTop = Math.round((viewportEl.scrollTop / maxScroll) * maxThumbTop);
       thumbEl.style.height = `${thumbH}px`;
       thumbEl.style.transform = `translateY(${thumbTop}px)`;
     }
 
-    viewportEl.addEventListener('scroll', () => {
-      sync();
-      showTemporarily();
-    }, { passive: true });
-
-    viewportEl.addEventListener('pointerdown', () => {
-      sync();
-      showTemporarily();
-    }, { passive: true });
-
-    viewportEl.addEventListener('touchstart', () => {
-      sync();
-      showTemporarily();
-    }, { passive: true });
+    viewportEl.addEventListener('scroll', () => { sync(); showTemporarily(); }, { passive: true });
+    viewportEl.addEventListener('pointerdown', () => { sync(); showTemporarily(); }, { passive: true });
+    viewportEl.addEventListener('touchstart', () => { sync(); showTemporarily(); }, { passive: true });
 
     thumbEl.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      sync();
-      isDragging = true;
-      dragStartY = e.clientY;
-      dragStartScrollTop = viewportEl.scrollTop;
-      thumbEl.classList.add('dragging');
-      showTemporarily();
+      e.preventDefault(); e.stopPropagation();
+      sync(); isDragging = true; dragStartY = e.clientY; dragStartScrollTop = viewportEl.scrollTop;
+      thumbEl.classList.add('dragging'); showTemporarily();
       thumbEl.setPointerCapture(e.pointerId);
     });
 
@@ -1685,8 +1576,7 @@
       const trackH = Math.max(20, trackEl.clientHeight);
       const thumbH = thumbEl.offsetHeight || 26;
       const maxThumbTop = Math.max(1, trackH - thumbH);
-      const deltaY = e.clientY - dragStartY;
-      const nextScroll = dragStartScrollTop + (deltaY / maxThumbTop) * maxScroll;
+      const nextScroll = dragStartScrollTop + ((e.clientY - dragStartY) / maxThumbTop) * maxScroll;
       viewportEl.scrollTop = Math.min(maxScroll, Math.max(0, nextScroll));
       showTemporarily();
     });
@@ -1709,39 +1599,14 @@
     return ctrl;
   }
 
-  attachMiniScrollbar(
-    document.getElementById('epDescViewport'),
-    document.getElementById('descScrollTrack'),
-    document.getElementById('descScrollThumb')
-  );
-
-  attachMiniScrollbar(
-    document.getElementById('readerScrollViewport'),
-    document.getElementById('readerScrollTrack'),
-    document.getElementById('readerScrollThumb')
-  );
-
-  attachMiniScrollbar(
-    document.getElementById('themePanelViewport'),
-    document.getElementById('themeScrollTrack'),
-    document.getElementById('themeScrollThumb')
-  );
-
-  attachMiniScrollbar(
-    document.getElementById('fontPanelViewport'),
-    document.getElementById('fontScrollTrack'),
-    document.getElementById('fontScrollThumb')
-  );
-
-  attachMiniScrollbar(
-    document.getElementById('textPanelViewport'),
-    document.getElementById('textScrollTrack'),
-    document.getElementById('textScrollThumb')
-  );
+  attachMiniScrollbar(document.getElementById('epDescViewport'), document.getElementById('descScrollTrack'), document.getElementById('descScrollThumb'));
+  attachMiniScrollbar(document.getElementById('readerScrollViewport'), document.getElementById('readerScrollTrack'), document.getElementById('readerScrollThumb'));
+  attachMiniScrollbar(document.getElementById('themePanelViewport'), document.getElementById('themeScrollTrack'), document.getElementById('themeScrollThumb'));
+  attachMiniScrollbar(document.getElementById('fontPanelViewport'), document.getElementById('fontScrollTrack'), document.getElementById('fontScrollThumb'));
+  attachMiniScrollbar(document.getElementById('textPanelViewport'), document.getElementById('textScrollTrack'), document.getElementById('textScrollThumb'));
 
   window.addEventListener('resize', syncAllScrollbars);
 
-  /* Ánh sáng lan trên viền .light-glass: mờ dần khi nhả/rời */
   function updateGlowAtPoint(el, clientX, clientY) {
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -1751,18 +1616,12 @@
 
   document.addEventListener('pointermove', (e) => {
     const target = e.target.closest('.light-glass');
-    if (target) {
-      updateGlowAtPoint(target, e.clientX, e.clientY);
-      target.classList.add('glow-active');
-    }
+    if (target) { updateGlowAtPoint(target, e.clientX, e.clientY); target.classList.add('glow-active'); }
   }, { passive: true });
 
   document.addEventListener('pointerdown', (e) => {
     const target = e.target.closest('.light-glass');
-    if (target) {
-      updateGlowAtPoint(target, e.clientX, e.clientY);
-      target.classList.add('glow-active');
-    }
+    if (target) { updateGlowAtPoint(target, e.clientX, e.clientY); target.classList.add('glow-active'); }
   }, { passive: true });
 
   function releaseGlow(e) {
@@ -1781,30 +1640,21 @@
 
   function navigateWithFadeOut(url) {
     const curtain = document.getElementById('exitCurtain');
-    if (!curtain) {
-      window.location.href = url;
-      return;
-    }
+    if (!curtain) { window.location.href = url; return; }
     curtain.classList.add('active');
-    setTimeout(() => {
-      window.location.href = url;
-    }, 370);
+    setTimeout(() => { window.location.href = url; }, 370);
   }
 
   function getBasePathPrefix() {
     const p = window.location.pathname;
     const idx = p.indexOf('/doc.html');
-    if (idx !== -1) {
-      return p.slice(0, idx + 1);
-    }
-    return './';
+    return idx !== -1 ? p.slice(0, idx + 1) : './';
   }
 
   function getEpisodeIdFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const qId = params.get('id');
     if (qId) return qId.trim();
-
     const p = window.location.pathname;
     const idx = p.indexOf('/doc.html');
     if (idx !== -1) {
@@ -1814,42 +1664,28 @@
     return '';
   }
 
-  document.getElementById('backMenuBtn').onclick = () => {
-    navigateWithFadeOut(getBasePathPrefix() + 'index.html');
-  };
+  document.getElementById('backMenuBtn').onclick = () => navigateWithFadeOut(getBasePathPrefix() + 'index.html');
 
-  /* Modal cài đặt & stagger */
   const settingModal = document.getElementById('settingModal');
 
   function replayModalStagger(containerEl) {
     containerEl.querySelectorAll('.modal-stagger, .settings-panel.active .panel-stagger').forEach((el) => {
-      el.style.animation = 'none';
-      void el.offsetWidth;
-      el.style.animation = '';
+      el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
     });
   }
 
   function openModalAnimated(modalEl) {
-    modalEl.classList.remove('closing');
-    modalEl.classList.add('open');
-    replayModalStagger(modalEl);
-    requestAnimationFrame(syncAllScrollbars);
+    modalEl.classList.remove('closing'); modalEl.classList.add('open');
+    replayModalStagger(modalEl); requestAnimationFrame(syncAllScrollbars);
   }
 
   function closeModalAnimated(modalEl) {
     if (!modalEl.classList.contains('open') || modalEl.classList.contains('closing')) return;
     modalEl.classList.add('closing');
-    setTimeout(() => {
-      modalEl.classList.remove('open');
-      modalEl.classList.remove('closing');
-    }, 225);
+    setTimeout(() => { modalEl.classList.remove('open'); modalEl.classList.remove('closing'); }, 225);
   }
 
-  document.getElementById('openSettingBtn').onclick = () => {
-    applyThemeMode(getSavedThemeMode());
-    applyReaderPrefs();
-    openModalAnimated(settingModal);
-  };
+  document.getElementById('openSettingBtn').onclick = () => { applyThemeMode(getSavedThemeMode()); applyReaderPrefs(); openModalAnimated(settingModal); };
   document.getElementById('closeSettingBtn').onclick = () => closeModalAnimated(settingModal);
   document.getElementById('closeSettingIconBtn').onclick = () => closeModalAnimated(settingModal);
   settingModal.onclick = (e) => { if (e.target === settingModal) closeModalAnimated(settingModal); };
@@ -1863,11 +1699,7 @@
         panel.classList.remove('active');
         if (panel.id === 'spanel-' + tab) {
           panel.classList.add('active');
-          panel.querySelectorAll('.panel-stagger').forEach((el) => {
-            el.style.animation = 'none';
-            void el.offsetWidth;
-            el.style.animation = '';
-          });
+          panel.querySelectorAll('.panel-stagger').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
         }
       });
       requestAnimationFrame(syncAllScrollbars);
@@ -1883,22 +1715,13 @@
     if (!input) return;
     const raw = input.value.trim();
     if (!raw) return;
-
     const cleanName = raw.replace(/^["']+|["']+$/g, '').trim();
     if (!cleanName) return;
-
-    const cssVal = /\s/.test(cleanName) && !cleanName.includes(',')
-      ? `"${cleanName.replace(/"/g, '')}", sans-serif`
-      : cleanName;
-
-    const existsIdx = customFonts.findIndex(
-      (item) => item.name.toLowerCase() === cleanName.toLowerCase() || item.css.toLowerCase() === cssVal.toLowerCase()
-    );
-    if (existsIdx === -1) {
+    const cssVal = /\s/.test(cleanName) && !cleanName.includes(',') ? `"${cleanName.replace(/"/g, '')}", sans-serif` : cleanName;
+    if (!customFonts.some((item) => item.name.toLowerCase() === cleanName.toLowerCase() || item.css.toLowerCase() === cssVal.toLowerCase())) {
       customFonts.push({ name: cleanName, css: cssVal });
       saveCustomFonts();
     }
-
     readerPrefs.font = cssVal;
     saveReaderPrefs();
     input.value = '';
@@ -1907,74 +1730,29 @@
 
   document.getElementById('addCustomFontBtn').onclick = addCustomFontFromInput;
   document.getElementById('customFontInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addCustomFontFromInput();
-    }
+    if (e.key === 'Enter') { e.preventDefault(); addCustomFontFromInput(); }
   });
 
-  document.getElementById('toggleBoldBtn').onclick = () => {
-    readerPrefs.bold = !readerPrefs.bold;
-    saveReaderPrefs();
-    applyReaderPrefs();
-  };
-
-  document.getElementById('toggleItalicBtn').onclick = () => {
-    readerPrefs.italic = !readerPrefs.italic;
-    saveReaderPrefs();
-    applyReaderPrefs();
-  };
-
+  document.getElementById('toggleBoldBtn').onclick = () => { readerPrefs.bold = !readerPrefs.bold; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleItalicBtn').onclick = () => { readerPrefs.italic = !readerPrefs.italic; saveReaderPrefs(); applyReaderPrefs(); };
   document.getElementById('toggleStrokeBtn').onclick = () => {
     readerPrefs.strokeEnabled = !readerPrefs.strokeEnabled;
-    if (readerPrefs.strokeEnabled && !readerPrefs.strokeColor) {
-      readerPrefs.strokeColor = '#000000';
-    }
-    saveReaderPrefs();
-    applyReaderPrefs();
+    if (readerPrefs.strokeEnabled && !readerPrefs.strokeColor) readerPrefs.strokeColor = '#000000';
+    saveReaderPrefs(); applyReaderPrefs();
   };
-
   document.querySelectorAll('#strokePalette .color-swatch').forEach((swatch) => {
-    swatch.onclick = () => {
-      readerPrefs.strokeColor = swatch.getAttribute('data-stroke') || '#000000';
-      readerPrefs.strokeEnabled = true;
-      saveReaderPrefs();
-      applyReaderPrefs();
-    };
+    swatch.onclick = () => { readerPrefs.strokeColor = swatch.getAttribute('data-stroke') || '#000000'; readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
   });
-
-  document.getElementById('strokeColorPicker').oninput = (e) => {
-    readerPrefs.strokeColor = e.target.value;
-    readerPrefs.strokeEnabled = true;
-    saveReaderPrefs();
-    applyReaderPrefs();
-  };
-
+  document.getElementById('strokeColorPicker').oninput = (e) => { readerPrefs.strokeColor = e.target.value; readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
   document.querySelectorAll('#colorPalette .color-swatch').forEach((swatch) => {
-    swatch.onclick = () => {
-      readerPrefs.color = swatch.getAttribute('data-color');
-      saveReaderPrefs();
-      applyReaderPrefs();
-    };
+    swatch.onclick = () => { readerPrefs.color = swatch.getAttribute('data-color'); saveReaderPrefs(); applyReaderPrefs(); };
   });
-
-  document.getElementById('customColorPicker').oninput = (e) => {
-    readerPrefs.color = e.target.value;
-    saveReaderPrefs();
-    applyReaderPrefs();
-  };
-
-  document.getElementById('resetColorBtn').onclick = () => {
-    readerPrefs.color = '';
-    saveReaderPrefs();
-    applyReaderPrefs();
-  };
+  document.getElementById('customColorPicker').oninput = (e) => { readerPrefs.color = e.target.value; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('resetColorBtn').onclick = () => { readerPrefs.color = ''; saveReaderPrefs(); applyReaderPrefs(); };
 
   function setZoomValue(val) {
-    const next = Math.min(200, Math.max(70, Number(val) || 100));
-    readerPrefs.zoom = next;
-    saveReaderPrefs();
-    applyReaderPrefs();
+    readerPrefs.zoom = Math.min(200, Math.max(70, Number(val) || 100));
+    saveReaderPrefs(); applyReaderPrefs();
   }
 
   document.getElementById('zoomMinusBtn').onclick = () => setZoomValue((Number(readerPrefs.zoom) || 100) - 5);
@@ -1983,32 +1761,22 @@
   document.getElementById('zoomPercentInput').onchange = (e) => setZoomValue(e.target.value);
 
   document.querySelectorAll('#alignButtons .style-toggle-btn').forEach((btn) => {
-    btn.onclick = () => {
-      readerPrefs.align = btn.getAttribute('data-align');
-      saveReaderPrefs();
-      applyReaderPrefs();
-    };
+    btn.onclick = () => { readerPrefs.align = btn.getAttribute('data-align'); saveReaderPrefs(); applyReaderPrefs(); };
   });
 
-  /* Parse dữ liệu */
   function extractTapBlocks(src) {
     const blocks = [];
     const headerRegex = /tap\s*=\s*"([^"]+)"\s*\{/g;
     let m;
     while ((m = headerRegex.exec(src)) !== null) {
       const label = m[1].trim();
-      let depth = 1;
-      let i = headerRegex.lastIndex;
+      let depth = 1, i = headerRegex.lastIndex;
       const start = i;
       while (i < src.length && depth > 0) {
-        if (src[i] === '{') depth++;
-        else if (src[i] === '}') depth--;
+        if (src[i] === '{') depth++; else if (src[i] === '}') depth--;
         i++;
       }
-      if (depth === 0) {
-        blocks.push({ label, body: src.slice(start, i - 1) });
-        headerRegex.lastIndex = i;
-      }
+      if (depth === 0) { blocks.push({ label, body: src.slice(start, i - 1) }); headerRegex.lastIndex = i; }
     }
     return blocks;
   }
@@ -2021,7 +1789,6 @@
       const unquoted = src.match(new RegExp(`^${key}\\s*=\\s*([^\\n]+)`, 'm'));
       return unquoted ? unquoted[1].trim().replace(/^["']|["']$/g, '') : '';
     };
-
     const episodes = [];
     extractTapBlocks(src).forEach(({ label, body }) => {
       const bodyWithoutMota = body.replace(/mota\s*\{[\s\S]*?\}/g, '');
@@ -2041,26 +1808,15 @@
         dateon: getField('dateon').split('-')[0].trim()
       });
     });
-
-    return {
-      name: getVal('name'),
-      tacgia: getVal('tacgia'),
-      episodes
-    };
+    return { name: getVal('name'), tacgia: getVal('tacgia'), episodes };
   }
 
   function parseDateOn(str) {
     const parts = str.trim().split('/');
     if (parts.length < 3) return null;
-    const day = parseInt(parts[0], 10);
-    const month = parseInt(parts[1], 10) - 1;
-    const year = parseInt(parts[2], 10);
+    const day = parseInt(parts[0], 10), month = parseInt(parts[1], 10) - 1, year = parseInt(parts[2], 10);
     let hour = 0, min = 0;
-    if (parts[3]) {
-      const hm = parts[3].split(':');
-      hour = parseInt(hm[0] || '0', 10);
-      min = parseInt(hm[1] || '0', 10);
-    }
+    if (parts[3]) { const hm = parts[3].split(':'); hour = parseInt(hm[0] || '0', 10); min = parseInt(hm[1] || '0', 10); }
     const d = new Date(year, month, day, hour, min, 0);
     return isNaN(d.getTime()) ? null : d;
   }
@@ -2077,32 +1833,17 @@
   function updateStats(textContent, isHtml = false) {
     const lineEl = document.getElementById('lineCountStat');
     const charEl = document.getElementById('charCountStat');
-    if (!textContent) {
-      lineEl.textContent = 'Số dòng: 0';
-      charEl.textContent = 'Số ký tự: 0';
-      return;
-    }
+    if (!textContent) { lineEl.textContent = 'Số dòng: 0'; charEl.textContent = 'Số ký tự: 0'; return; }
     let plain = textContent;
-    if (isHtml) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = textContent.replace(/<br\s*\/?>/gi, '\n');
-      plain = tmp.textContent || '';
-    }
+    if (isHtml) { const tmp = document.createElement('div'); tmp.innerHTML = textContent.replace(/<br\s*\/?>/gi, '\n'); plain = tmp.textContent || ''; }
     const normalized = plain.replace(/\r\n/g, '\n');
-    const lines = normalized.length === 0 ? 0 : normalized.split('\n').length;
-    const chars = normalized.replace(/\n/g, '').length;
-    lineEl.textContent = `Số dòng: ${lines}`;
-    charEl.textContent = `Số ký tự: ${chars}`;
+    lineEl.textContent = `Số dòng: ${normalized.length === 0 ? 0 : normalized.split('\n').length}`;
+    charEl.textContent = `Số ký tự: ${normalized.replace(/\n/g, '').length}`;
   }
 
-  /* Stagger theo chữ/từ: nội dung càng ngắn thì stagger càng chậm, càng dài càng nhanh */
   function countWordsInSource(rawText, isHtml) {
     let plain = rawText || '';
-    if (isHtml) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = plain;
-      plain = tmp.textContent || '';
-    }
+    if (isHtml) { const tmp = document.createElement('div'); tmp.innerHTML = plain; plain = tmp.textContent || ''; }
     const matches = plain.trim().match(/\S+/g);
     return matches ? matches.length : 0;
   }
@@ -2110,21 +1851,17 @@
   function computeStepMsByLength(wordCount) {
     const clampedWords = Math.max(1, Math.min(600, wordCount));
     const t = (clampedWords - 1) / 599;
-    const step = 75 * Math.pow(6 / 75, t);
-    return Math.max(5, Math.min(80, step));
+    return Math.max(5, Math.min(80, 75 * Math.pow(6 / 75, t)));
   }
 
   function appendStaggeredWords(parentEl, text, state) {
-    const tokens = text.split(/(\s+)/);
-    tokens.forEach((tok) => {
+    text.split(/(\s+)/).forEach((tok) => {
       if (!tok) return;
-      if (/^\s+$/.test(tok)) {
-        parentEl.appendChild(document.createTextNode(tok));
-      } else {
+      if (/^\s+$/.test(tok)) parentEl.appendChild(document.createTextNode(tok));
+      else {
         const span = document.createElement('span');
         span.className = 'stagger-word';
-        const delayMs = Math.round(state.idx * state.stepMs);
-        span.style.setProperty('--w-delay', `${delayMs}ms`);
+        span.style.setProperty('--w-delay', `${Math.round(state.idx * state.stepMs)}ms`);
         span.textContent = tok;
         parentEl.appendChild(span);
         state.idx += 1;
@@ -2136,66 +1873,40 @@
     container.innerHTML = '';
     container.classList.remove('stagger-ready');
     updateStats(rawText, isHtml);
-
-    const totalWords = countWordsInSource(rawText, isHtml);
-    const stepMs = computeStepMsByLength(totalWords);
-    const state = { idx: 0, stepMs };
+    const state = { idx: 0, stepMs: computeStepMsByLength(countWordsInSource(rawText, isHtml)) };
 
     if (isHtml) {
       const temp = document.createElement('div');
       temp.innerHTML = rawText;
-
-      const walkAndStagger = (srcNode, dstParent) => {
+      const walk = (srcNode, dstParent) => {
         Array.from(srcNode.childNodes).forEach((child) => {
-          if (child.nodeType === Node.TEXT_NODE) {
-            appendStaggeredWords(dstParent, child.textContent || '', state);
-          } else if (child.nodeType === Node.ELEMENT_NODE) {
-            const clone = child.cloneNode(false);
-            dstParent.appendChild(clone);
-            walkAndStagger(child, clone);
-          }
+          if (child.nodeType === Node.TEXT_NODE) appendStaggeredWords(dstParent, child.textContent || '', state);
+          else if (child.nodeType === Node.ELEMENT_NODE) { const clone = child.cloneNode(false); dstParent.appendChild(clone); walk(child, clone); }
         });
       };
-
-      walkAndStagger(temp, container);
+      walk(temp, container);
       triggerContentStaggerWhenReady(container);
       return;
     }
 
     const lines = rawText.replace(/\r\n/g, '\n').split('\n');
     lines.forEach((line, lIdx) => {
-      if (line.length > 0) {
-        appendStaggeredWords(container, line, state);
-      }
-      if (lIdx < lines.length - 1) {
-        container.appendChild(document.createElement('br'));
-      }
+      if (line.length > 0) appendStaggeredWords(container, line, state);
+      if (lIdx < lines.length - 1) container.appendChild(document.createElement('br'));
     });
-
     triggerContentStaggerWhenReady(container);
   }
 
   async function loadEpisodeContentFile(ep, basePrefix) {
     const candidates = [];
-    if (ep.link) {
-      candidates.push(ep.link);
-    }
-    if (ep.id) {
-      candidates.push(`${ep.id}.txt`, `${ep.id}.html`, `${ep.id}.md`);
-    }
-
+    if (ep.link) candidates.push(ep.link);
+    if (ep.id) candidates.push(`${ep.id}.txt`, `${ep.id}.html`, `${ep.id}.md`);
     for (const relPath of candidates) {
-      const fullUrl = /^https?:\/\//i.test(relPath) || relPath.startsWith('/')
-        ? relPath
-        : basePrefix + relPath;
+      const fullUrl = /^https?:\/\//i.test(relPath) || relPath.startsWith('/') ? relPath : basePrefix + relPath;
       try {
         const res = await fetch(fullUrl + (fullUrl.includes('?') ? '&' : '?') + 'v=' + Date.now());
-        if (res.ok) {
-          return await res.text();
-        }
-      } catch {
-        // thử đường dẫn tiếp theo
-      }
+        if (res.ok) return await res.text();
+      } catch {}
     }
     throw new Error('Hiện chưa có nội dung cho tập này.');
   }
@@ -2239,9 +1950,7 @@
         descBox.style.display = 'block';
         descText.textContent = ep.mota;
         requestAnimationFrame(() => {
-          if (descText.scrollHeight > descText.clientHeight + 2) {
-            toggleBtn.style.display = 'inline-block';
-          }
+          if (descText.scrollHeight > descText.clientHeight + 2) toggleBtn.style.display = 'inline-block';
           syncAllScrollbars();
         });
         toggleBtn.onclick = () => {
@@ -2257,30 +1966,16 @@
       const renderLockedOrContent = async () => {
         const now = Date.now();
         if (targetDate && now < targetDate.getTime()) {
-          const durStr = formatDurationParts(targetDate.getTime() - now);
-          const upcomingText = `Tập này sắp được ra mắt sau ${durStr}`;
-          cdEl.style.display = 'inline-block';
-          cdEl.classList.remove('opened');
-          cdEl.textContent = upcomingText;
-          contentEl.innerHTML = `
-            <div class="locked-panel">
-              ${upcomingText}
-            </div>
-          `;
+          const upcomingText = `Tập này sắp được ra mắt sau ${formatDurationParts(targetDate.getTime() - now)}`;
+          cdEl.style.display = 'inline-block'; cdEl.classList.remove('opened'); cdEl.textContent = upcomingText;
+          contentEl.innerHTML = `<div class="locked-panel">${upcomingText}</div>`;
           updateStats(upcomingText, false);
           requestAnimationFrame(syncAllScrollbars);
           return false;
         }
-
-        if (targetDate) {
-          cdEl.style.display = 'inline-block';
-          cdEl.classList.add('opened');
-          cdEl.textContent = 'Đã mở khóa';
-        }
-
+        if (targetDate) { cdEl.style.display = 'inline-block'; cdEl.classList.add('opened'); cdEl.textContent = 'Đã mở khóa'; }
         const rawText = await loadEpisodeContentFile(ep, basePrefix);
-        const isHtml = /<[a-z][\s\S]*>/i.test(rawText);
-        renderStaggeredText(contentEl, rawText, isHtml);
+        renderStaggeredText(contentEl, rawText, /<[a-z][\s\S]*>/i.test(rawText));
         return true;
       };
 
@@ -2289,19 +1984,14 @@
         countdownTimer = setInterval(async () => {
           const now = Date.now();
           if (now < targetDate.getTime()) {
-            const durStr = formatDurationParts(targetDate.getTime() - now);
-            const upcomingText = `Tập này sắp được ra mắt sau ${durStr}`;
+            const upcomingText = `Tập này sắp được ra mắt sau ${formatDurationParts(targetDate.getTime() - now)}`;
             cdEl.textContent = upcomingText;
             const panel = contentEl.querySelector('.locked-panel');
             if (panel) panel.textContent = upcomingText;
           } else {
             clearInterval(countdownTimer);
-            try {
-              await renderLockedOrContent();
-            } catch (err) {
-              contentEl.innerHTML = `<div class="status-msg">${err.message}</div>`;
-              requestAnimationFrame(syncAllScrollbars);
-            }
+            try { await renderLockedOrContent(); }
+            catch (err) { contentEl.innerHTML = `<div class="status-msg">${err.message}</div>`; requestAnimationFrame(syncAllScrollbars); }
           }
         }, 1000);
       }

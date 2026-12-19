@@ -6,32 +6,48 @@
 <title>Đọc Truyện</title>
 <style>
   :root {
-    --bg-main: #0d1117;
-    --bg-card: #161b22;
-    --bg-elevated: #21262d;
-    --bg-hover: #2b313a;
-    --bg-active: #1c2128;
-    --border-color: #30363d;
-    --border-subtle: #21262d;
-    --text-primary: #f0f6fc;
+    --bg-main: #060911;
+    --bg-bg-glow-1: rgba(56, 189, 248, 0.16);
+    --bg-bg-glow-2: rgba(99, 102, 241, 0.14);
+    --bg-bg-vignette: rgba(2, 6, 23, 0.42);
+    --bg-card: rgba(15, 21, 34, 0.78);
+    --bg-elevated: rgba(30, 41, 63, 0.86);
+    --bg-hover: rgba(45, 60, 88, 0.92);
+    --bg-active: rgba(24, 34, 54, 0.88);
+    --surface-tint: rgba(9, 13, 24, 0.45);
+    --border-color: rgba(175, 200, 232, 0.24);
+    --border-subtle: rgba(175, 200, 232, 0.13);
+    --text-primary: #f8fafc;
     --text-heading: #ffffff;
-    --text-secondary: #c9d1d9;
-    --text-muted: #8b949e;
-    --accent: #58a6ff;
-    --glow-color: rgba(148, 205, 255, 0.68);
-    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0) 72%);
+    --text-secondary: #dce6f2;
+    --text-muted: #b0c1d6;
+    --accent: #60a5fa;
+    --glow-color: rgba(125, 211, 252, 0.72);
+    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(255, 255, 255, 0) 82%);
+    --glass-blur: blur(24px) saturate(175%);
     --countdown-bg: rgba(255, 255, 255, 0.12);
     --countdown-text: #ffffff;
-    --opened-bg: rgba(34, 197, 94, 0.15);
+    --opened-bg: rgba(34, 197, 94, 0.18);
     --opened-text: #4ade80;
-    --warn-bg: rgba(248, 81, 73, 0.12);
-    --warn-border: rgba(248, 81, 73, 0.4);
-    --warn-text: #ff7b72;
-    --backdrop-bg: rgba(0, 0, 0, 0.58);
+    --warn-bg: rgba(248, 81, 73, 0.16);
+    --warn-border: rgba(248, 81, 73, 0.45);
+    --warn-text: #ff8b82;
+    --backdrop-bg: rgba(2, 6, 17, 0.68);
     --btn-primary: #238636;
     --btn-primary-text: #ffffff;
-    --thumb-color: rgba(139, 148, 158, 0.65);
-    --thumb-hover: rgba(240, 246, 252, 0.9);
+    --thumb-color: rgba(148, 163, 184, 0.72);
+    --thumb-hover: rgba(248, 250, 252, 0.95);
+    --line-guide-bg: rgba(96, 165, 250, 0.14);
+    --line-guide-border: rgba(125, 211, 252, 0.72);
+    --line-guide-armed-bg: rgba(56, 189, 248, 0.24);
+    --line-guide-armed-border: #7dd3fc;
+
+    --radius-card: 36px;
+    --radius-panel: 34px;
+    --radius-box: 24px;
+    --radius-control: 18px;
+    --radius-pill: 999px;
+
     --reader-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --reader-color: var(--text-primary);
     --reader-weight: 400;
@@ -43,91 +59,118 @@
 
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
-      --bg-main: #f6f8fa;
-      --bg-card: #ffffff;
-      --bg-elevated: #eaeef2;
-      --bg-hover: #dde2e8;
-      --bg-active: #eef2f6;
-      --border-color: #d0d7de;
-      --border-subtle: #e5e9ed;
-      --text-primary: #1f2328;
-      --text-heading: #0b0f14;
-      --text-secondary: #424a53;
-      --text-muted: #656d76;
-      --accent: #0969da;
-      --glow-color: rgba(9, 105, 218, 0.52);
-      --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0) 78%);
-      --countdown-bg: rgba(31, 35, 40, 0.08);
-      --countdown-text: #1f2328;
-      --opened-bg: rgba(26, 127, 55, 0.14);
-      --opened-text: #1a7f37;
-      --warn-bg: rgba(207, 34, 46, 0.1);
-      --warn-border: rgba(207, 34, 46, 0.35);
-      --warn-text: #cf222e;
-      --backdrop-bg: rgba(15, 23, 42, 0.42);
+      --bg-main: #f2f7fc;
+      --bg-bg-glow-1: rgba(56, 189, 248, 0.22);
+      --bg-bg-glow-2: rgba(125, 211, 252, 0.18);
+      --bg-bg-vignette: rgba(255, 255, 255, 0.45);
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-elevated: rgba(241, 247, 253, 0.94);
+      --bg-hover: rgba(226, 238, 250, 0.98);
+      --bg-active: rgba(248, 251, 255, 0.95);
+      --surface-tint: rgba(255, 255, 255, 0.58);
+      --border-color: rgba(14, 116, 144, 0.18);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text-primary: #0f172a;
+      --text-heading: #090d16;
+      --text-secondary: #1e293b;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --glow-color: rgba(56, 189, 248, 0.65);
+      --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.48) 52%, rgba(255, 255, 255, 0.14) 100%);
+      --glass-blur: blur(24px) saturate(175%);
+      --countdown-bg: rgba(2, 132, 199, 0.1);
+      --countdown-text: #0369a1;
+      --opened-bg: rgba(22, 163, 74, 0.14);
+      --opened-text: #15803d;
+      --warn-bg: rgba(220, 38, 38, 0.1);
+      --warn-border: rgba(220, 38, 38, 0.35);
+      --warn-text: #b91c1c;
+      --backdrop-bg: rgba(15, 23, 42, 0.35);
       --btn-primary: #1f883d;
       --btn-primary-text: #ffffff;
-      --thumb-color: rgba(101, 109, 118, 0.58);
-      --thumb-hover: rgba(31, 35, 40, 0.85);
+      --thumb-color: rgba(71, 85, 105, 0.55);
+      --thumb-hover: rgba(15, 23, 42, 0.85);
+      --line-guide-bg: rgba(2, 132, 199, 0.12);
+      --line-guide-border: rgba(2, 132, 199, 0.65);
+      --line-guide-armed-bg: rgba(14, 165, 233, 0.24);
+      --line-guide-armed-border: #0284c7;
     }
   }
 
   [data-theme="dark"] {
-    --bg-main: #0d1117;
-    --bg-card: #161b22;
-    --bg-elevated: #21262d;
-    --bg-hover: #2b313a;
-    --bg-active: #1c2128;
-    --border-color: #30363d;
-    --border-subtle: #21262d;
-    --text-primary: #f0f6fc;
+    --bg-main: #060911;
+    --bg-bg-glow-1: rgba(56, 189, 248, 0.16);
+    --bg-bg-glow-2: rgba(99, 102, 241, 0.14);
+    --bg-bg-vignette: rgba(2, 6, 23, 0.42);
+    --bg-card: rgba(15, 21, 34, 0.78);
+    --bg-elevated: rgba(30, 41, 63, 0.86);
+    --bg-hover: rgba(45, 60, 88, 0.92);
+    --bg-active: rgba(24, 34, 54, 0.88);
+    --surface-tint: rgba(9, 13, 24, 0.45);
+    --border-color: rgba(175, 200, 232, 0.24);
+    --border-subtle: rgba(175, 200, 232, 0.13);
+    --text-primary: #f8fafc;
     --text-heading: #ffffff;
-    --text-secondary: #c9d1d9;
-    --text-muted: #8b949e;
-    --accent: #58a6ff;
-    --glow-color: rgba(148, 205, 255, 0.68);
-    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0) 72%);
+    --text-secondary: #dce6f2;
+    --text-muted: #b0c1d6;
+    --accent: #60a5fa;
+    --glow-color: rgba(125, 211, 252, 0.72);
+    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(255, 255, 255, 0) 82%);
+    --glass-blur: blur(24px) saturate(175%);
     --countdown-bg: rgba(255, 255, 255, 0.12);
     --countdown-text: #ffffff;
-    --opened-bg: rgba(34, 197, 94, 0.15);
+    --opened-bg: rgba(34, 197, 94, 0.18);
     --opened-text: #4ade80;
-    --warn-bg: rgba(248, 81, 73, 0.12);
-    --warn-border: rgba(248, 81, 73, 0.4);
-    --warn-text: #ff7b72;
-    --backdrop-bg: rgba(0, 0, 0, 0.58);
+    --warn-bg: rgba(248, 81, 73, 0.16);
+    --warn-border: rgba(248, 81, 73, 0.45);
+    --warn-text: #ff8b82;
+    --backdrop-bg: rgba(2, 6, 17, 0.68);
     --btn-primary: #238636;
     --btn-primary-text: #ffffff;
-    --thumb-color: rgba(139, 148, 158, 0.65);
-    --thumb-hover: rgba(240, 246, 252, 0.9);
+    --thumb-color: rgba(148, 163, 184, 0.72);
+    --thumb-hover: rgba(248, 250, 252, 0.95);
+    --line-guide-bg: rgba(96, 165, 250, 0.14);
+    --line-guide-border: rgba(125, 211, 252, 0.72);
+    --line-guide-armed-bg: rgba(56, 189, 248, 0.24);
+    --line-guide-armed-border: #7dd3fc;
   }
 
   [data-theme="light"] {
-    --bg-main: #f6f8fa;
-    --bg-card: #ffffff;
-    --bg-elevated: #eaeef2;
-    --bg-hover: #dde2e8;
-    --bg-active: #eef2f6;
-    --border-color: #d0d7de;
-    --border-subtle: #e5e9ed;
-    --text-primary: #1f2328;
-    --text-heading: #0b0f14;
-    --text-secondary: #424a53;
-    --text-muted: #656d76;
-    --accent: #0969da;
-    --glow-color: rgba(9, 105, 218, 0.52);
-    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0) 78%);
-    --countdown-bg: rgba(31, 35, 40, 0.08);
-    --countdown-text: #1f2328;
-    --opened-bg: rgba(26, 127, 55, 0.14);
-    --opened-text: #1a7f37;
-    --warn-bg: rgba(207, 34, 46, 0.1);
-    --warn-border: rgba(207, 34, 46, 0.35);
-    --warn-text: #cf222e;
-    --backdrop-bg: rgba(15, 23, 42, 0.42);
+    --bg-main: #f2f7fc;
+    --bg-bg-glow-1: rgba(56, 189, 248, 0.22);
+    --bg-bg-glow-2: rgba(125, 211, 252, 0.18);
+    --bg-bg-vignette: rgba(255, 255, 255, 0.45);
+    --bg-card: rgba(255, 255, 255, 0.86);
+    --bg-elevated: rgba(241, 247, 253, 0.94);
+    --bg-hover: rgba(226, 238, 250, 0.98);
+    --bg-active: rgba(248, 251, 255, 0.95);
+    --surface-tint: rgba(255, 255, 255, 0.58);
+    --border-color: rgba(14, 116, 144, 0.18);
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-heading: #090d16;
+    --text-secondary: #1e293b;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --glow-color: rgba(56, 189, 248, 0.65);
+    --light-glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.48) 52%, rgba(255, 255, 255, 0.14) 100%);
+    --glass-blur: blur(24px) saturate(175%);
+    --countdown-bg: rgba(2, 132, 199, 0.1);
+    --countdown-text: #0369a1;
+    --opened-bg: rgba(22, 163, 74, 0.14);
+    --opened-text: #15803d;
+    --warn-bg: rgba(220, 38, 38, 0.1);
+    --warn-border: rgba(220, 38, 38, 0.35);
+    --warn-text: #b91c1c;
+    --backdrop-bg: rgba(15, 23, 42, 0.35);
     --btn-primary: #1f883d;
     --btn-primary-text: #ffffff;
-    --thumb-color: rgba(101, 109, 118, 0.58);
-    --thumb-hover: rgba(31, 35, 40, 0.85);
+    --thumb-color: rgba(71, 85, 105, 0.55);
+    --thumb-hover: rgba(15, 23, 42, 0.85);
+    --line-guide-bg: rgba(2, 132, 199, 0.12);
+    --line-guide-border: rgba(2, 132, 199, 0.65);
+    --line-guide-armed-bg: rgba(14, 165, 233, 0.24);
+    --line-guide-armed-border: #0284c7;
   }
 
   * {
@@ -140,10 +183,26 @@
     padding: 0;
     min-height: 100%;
     background-color: var(--bg-main);
+    background-image:
+      radial-gradient(circle at 14% 12%, var(--bg-bg-glow-1), transparent 46%),
+      radial-gradient(circle at 86% 88%, var(--bg-bg-glow-2), transparent 50%),
+      radial-gradient(circle at 50% 45%, var(--bg-bg-vignette), transparent 72%);
     color: var(--text-primary);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     touch-action: pan-y pinch-zoom;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  body.no-effects {
+    background-image: none;
+  }
+
+  body.no-corners {
+    --radius-card: 6px;
+    --radius-panel: 6px;
+    --radius-box: 6px;
+    --radius-control: 6px;
+    --radius-pill: 6px;
   }
 
   .light-glass {
@@ -153,7 +212,13 @@
     --glow-opacity: 0;
     position: relative;
     overflow: hidden;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     background-image: var(--light-glass-sheen);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 36px rgba(2, 6, 23, 0.16);
   }
 
   .light-glass::before {
@@ -163,9 +228,9 @@
     border-radius: inherit;
     padding: 1.5px;
     background: radial-gradient(
-      175px circle at var(--mx) var(--my),
+      220px circle at var(--mx) var(--my),
       var(--spot-color),
-      transparent 72%
+      transparent 75%
     );
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
@@ -177,13 +242,30 @@
     mask-composite: exclude;
     pointer-events: none;
     opacity: var(--glow-opacity);
-    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 2;
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 3;
   }
 
   .light-glass.glow-active::before {
-    opacity: 0.95;
-    transition: opacity 0.12s ease-out;
+    opacity: 1;
+    transition: opacity 0.1s ease-out;
+  }
+
+  body.no-liquid-glass .light-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-image: none !important;
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.12) !important;
+  }
+
+  body.no-liquid-glass .light-glass::before,
+  body.no-effects .light-glass::before {
+    opacity: 0 !important;
+    display: none;
+  }
+
+  body.no-effects .light-glass {
+    box-shadow: none !important;
   }
 
   .light-glass > * {
@@ -192,14 +274,21 @@
   }
 
   .pressable {
-    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.16s ease,
+                border-color 0.16s ease,
+                box-shadow 0.16s ease,
+                opacity 0.16s ease;
   }
 
   .pressable:active {
-    transform: scale(0.955) !important;
+    transform: scale(0.95) !important;
+  }
+
+  body.no-anim .pressable,
+  body.no-anim .pressable:active {
+    transition: none !important;
+    transform: none !important;
   }
 
   .intro-curtain {
@@ -211,9 +300,14 @@
     animation: darkToClear 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
+  body.no-anim .intro-curtain {
+    display: none !important;
+    animation: none !important;
+  }
+
   @keyframes darkToClear {
-    0% { opacity: 1; background-color: #000000; }
-    65% { opacity: 0.72; background-color: #000000; }
+    0% { opacity: 1; }
+    65% { opacity: 0.72; }
     100% { opacity: 0; visibility: hidden; }
   }
 
@@ -237,45 +331,48 @@
   }
 
   @keyframes staggerFadeUp {
-    0% {
-      opacity: 0;
-      transform: translateY(16px) scale(0.985);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .stagger-ui {
     opacity: 0;
-    animation: staggerFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: staggerFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     animation-delay: var(--ui-delay, 520ms);
   }
 
+  body.no-pane-anim .stagger-ui,
+  body.no-anim .stagger-ui {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
   @keyframes wordStaggerIn {
-    0% {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    0% { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
 
   .stagger-word {
-    display: inline;
+    display: inline-block;
     opacity: 0;
     transform: translateY(6px);
   }
 
   .stagger-ready .stagger-word {
-    animation: wordStaggerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: wordStaggerIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     animation-delay: var(--w-delay, 0ms);
   }
 
-  /* Sửa cốt lõi: khóa overflow & touch-action đúng chuẩn cho vùng cuộn lồng nhau trên mobile */
+  .stagger-word.fast-revealed,
+  .no-stagger .stagger-word,
+  body.skip-tab-stagger .stagger-word,
+  body.no-anim .stagger-word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
   .custom-scroll-host {
     position: relative;
     overflow: hidden;
@@ -294,37 +391,25 @@
     overscroll-behavior: contain;
   }
 
-  .custom-scroll-viewport::-webkit-scrollbar {
-    display: none;
-  }
+  .custom-scroll-viewport::-webkit-scrollbar { display: none; }
 
   .mini-scrollbar-track {
     position: absolute;
-    top: 8px;
-    right: 4px;
-    bottom: 8px;
+    top: 10px;
+    right: 5px;
+    bottom: 10px;
     width: 6px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.45s ease;
-    z-index: 6;
+    z-index: 8;
     user-select: none;
-    -webkit-user-select: none;
   }
 
-  .mini-scrollbar-track.visible {
-    opacity: 1;
-    transition: opacity 0.16s ease;
-  }
-
-  .mini-scrollbar-track.has-overflow {
-    display: block;
-  }
-
-  .mini-scrollbar-track:not(.has-overflow) {
-    display: none;
-  }
+  .mini-scrollbar-track.visible { opacity: 1; transition: opacity 0.16s ease; }
+  .mini-scrollbar-track.has-overflow { display: block; }
+  .mini-scrollbar-track:not(.has-overflow) { display: none; }
 
   .mini-scrollbar-thumb {
     position: absolute;
@@ -332,26 +417,15 @@
     left: 1px;
     width: 4px;
     min-height: 26px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background-color: var(--thumb-color);
     cursor: grab;
     pointer-events: auto;
     touch-action: none;
-    transition: width 0.14s ease, left 0.14s ease, background-color 0.14s ease;
   }
 
-  .mini-scrollbar-thumb:hover,
-  .mini-scrollbar-thumb.dragging {
-    width: 5px;
-    left: 0.5px;
-    background-color: var(--thumb-hover);
-  }
+  .mini-scrollbar-thumb.dragging { width: 5px; left: 0.5px; background-color: var(--thumb-hover); cursor: grabbing; }
 
-  .mini-scrollbar-thumb.dragging {
-    cursor: grabbing;
-  }
-
-  /* Mobile layout (< 768px): ưu tiên cuộn mượt cả trang lẫn khung đọc */
   .app {
     width: 100%;
     max-width: 540px;
@@ -366,11 +440,11 @@
   .reader-header {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 14px;
+    border-radius: var(--radius-panel);
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
   }
 
@@ -382,29 +456,24 @@
   }
 
   .back-menu-btn {
-    height: 38px;
-    padding: 0 14px;
-    border-radius: 15px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--border-color);
     background-color: var(--bg-elevated);
     color: var(--text-heading);
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
   }
 
-  .back-menu-btn:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--accent);
-  }
-
   .setting-btn {
     width: 42px;
     height: 42px;
-    border-radius: 15px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--border-color);
     background-color: var(--bg-elevated);
     color: var(--text-heading);
@@ -412,39 +481,12 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   }
 
-  .setting-btn svg {
-    width: 20px;
-    height: 20px;
-  }
+  .setting-btn svg { width: 20px; height: 20px; }
 
-  .setting-btn:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--accent);
-    transform: rotate(28deg) scale(1.04);
-  }
-
-  .setting-btn:active {
-    transform: rotate(55deg) scale(0.93) !important;
-  }
-
-  .story-mini-title {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--accent);
-    overflow-wrap: anywhere;
-  }
-
-  .episode-big-title {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--text-heading);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
+  .story-mini-title { font-size: 0.85rem; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+  .episode-big-title { margin: 0; font-size: 1.52rem; font-weight: 800; color: var(--text-heading); line-height: 1.25; overflow-wrap: anywhere; }
 
   .meta-line {
     display: flex;
@@ -456,37 +498,47 @@
     color: var(--text-muted);
   }
 
-  .author-tag {
-    color: var(--text-secondary);
-    font-weight: 600;
-  }
+  .author-tag { color: var(--text-secondary); font-weight: 600; }
 
   .countdown-pill {
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--countdown-text);
     background-color: var(--countdown-bg);
-    padding: 4px 12px;
-    border-radius: 12px;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
   }
 
-  .countdown-pill.opened {
-    color: var(--opened-text);
-    background-color: var(--opened-bg);
+  .countdown-pill.opened { color: var(--opened-text); background-color: var(--opened-bg); }
+
+  .mobile-content-size-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-box);
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
   }
+
+  .mobile-size-btns { display: flex; align-items: center; gap: 6px; }
 
   .ep-desc-box {
-    background-color: var(--bg-main);
+    background-color: var(--surface-tint);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 10px 14px 10px 12px;
-    max-height: 160px;
+    border-radius: var(--radius-box);
+    padding: 12px 16px;
+    max-height: 170px;
   }
 
   .ep-desc-text {
-    font-size: 0.89rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
     white-space: pre-line;
     overflow-wrap: anywhere;
     padding-right: 6px;
@@ -503,11 +555,11 @@
     margin-top: 8px;
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     color: var(--accent);
     font-size: 0.8rem;
-    font-weight: 600;
-    padding: 4px 11px;
+    font-weight: 700;
+    padding: 5px 13px;
     cursor: pointer;
   }
 
@@ -515,12 +567,36 @@
     flex: 1 1 auto;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 14px;
+    border-radius: var(--radius-card);
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-height: 420px;
+    gap: 12px;
+    min-height: 440px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, padding 0.2s ease;
+  }
+
+  body.frameless-content .reader-body-card {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 6px 2px;
+  }
+
+  body.frameless-content .reader-body-card.light-glass {
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  body.frameless-content .reader-body-card.light-glass::before {
+    opacity: 0 !important;
+  }
+
+  body.frameless-content .reader-scroll-area {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: var(--radius-box);
   }
 
   .reader-stats-bar {
@@ -529,28 +605,106 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.79rem;
+    font-weight: 700;
     color: var(--text-muted);
-    background-color: var(--bg-main);
+    background-color: var(--surface-tint);
     border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 7px 12px;
+    border-radius: var(--radius-control);
+    padding: 8px 14px;
     flex-shrink: 0;
   }
 
+  body.hide-stats .reader-stats-bar { display: none; }
+
   .reader-scroll-area {
+    position: relative;
     flex: 1 1 auto;
     height: 62dvh;
     min-height: 360px;
     max-height: 72dvh;
-    background-color: var(--bg-main);
+    background-color: var(--surface-tint);
     border: 1px solid var(--border-subtle);
-    border-radius: 18px;
+    border-radius: var(--radius-box);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .reader-scroll-viewport {
-    padding: 14px 18px 24px 14px;
+    position: relative;
+    z-index: 3;
+    padding: 16px 20px 28px 16px;
+  }
+
+  @keyframes lineGuideBreath {
+    0%, 100% {
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+      transform: scaleY(1);
+    }
+    50% {
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.3);
+      transform: scaleY(1.03);
+    }
+  }
+
+  @keyframes lineGuideHoldFill {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+
+  /* Thanh chỉ dòng nằm dưới chữ (z-index: 1) và không blur để chữ luôn rõ nét */
+  .reading-line-guide {
+    --hold-progress: 0;
+    position: absolute;
+    left: 10px;
+    right: 12px;
+    top: 24px;
+    height: 44px;
+    border-radius: var(--radius-control);
+    background-color: var(--line-guide-bg);
+    border: 1.5px solid var(--line-guide-border);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    z-index: 1;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.2s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    animation: lineGuideBreath 3.2s ease-in-out infinite;
+  }
+
+  .reading-line-guide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(125, 211, 252, 0.18), rgba(56, 189, 248, 0.42));
+    transform-origin: left center;
+    transform: scaleX(var(--hold-progress));
+    pointer-events: none;
+  }
+
+  .reading-line-guide.holding::after {
+    animation: lineGuideHoldFill 1s linear forwards;
+  }
+
+  .reading-line-guide.armed {
+    background-color: var(--line-guide-armed-bg);
+    border-color: var(--line-guide-armed-border);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    cursor: grabbing;
+    animation: none;
+  }
+
+  body.line-guide-on .reading-line-guide {
+    opacity: 1;
+  }
+
+  body.no-anim .reading-line-guide,
+  body.no-anim .reading-line-guide::after {
+    animation: none !important;
+  }
+
+  body.no-effects .reading-line-guide {
+    box-shadow: none !important;
   }
 
   .reader-content {
@@ -561,19 +715,17 @@
     font-size: calc(1.02rem * var(--reader-zoom));
     text-align: var(--reader-align);
     text-shadow: var(--reader-stroke);
-    line-height: 1.72;
+    line-height: 1.75;
     overflow-wrap: anywhere;
     word-break: break-word;
     width: 100%;
-    transition: font-size 0.16s ease, color 0.2s ease, text-align 0.2s ease, text-shadow 0.2s ease;
+    position: relative;
+    z-index: 3;
+    transition: font-size 0.14s ease, color 0.16s ease, text-align 0.16s ease, text-shadow 0.16s ease;
   }
 
   .reader-content img,
-  .reader-content video {
-    max-width: 100%;
-    border-radius: 16px;
-    margin: 10px 0;
-  }
+  .reader-content video { max-width: 100%; border-radius: var(--radius-box); margin: 10px 0; }
 
   .locked-panel {
     width: 100%;
@@ -581,7 +733,7 @@
     padding: 26px 16px;
     background-color: var(--warn-bg);
     border: 1px solid var(--warn-border);
-    border-radius: 18px;
+    border-radius: var(--radius-box);
     color: var(--warn-text);
     font-weight: 700;
     line-height: 1.65;
@@ -596,146 +748,153 @@
     line-height: 1.6;
   }
 
-  /* Tablet: 768px - 1024px */
-  @media (min-width: 768px) {
-    .app {
-      max-width: 840px;
-      padding: 20px;
-      gap: 16px;
-    }
-
-    .setting-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 14px;
-    }
-
-    .setting-btn svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .episode-big-title {
-      font-size: 1.72rem;
-    }
-
-    .reader-header,
-    .reader-body-card {
-      border-radius: 26px;
-      padding: 18px;
-    }
-
-    .reader-scroll-area {
-      height: 66dvh;
-      max-height: 74dvh;
-    }
-
-    .reader-scroll-viewport {
-      padding: 18px 22px 24px 18px;
-    }
+  .left-pane-tabs {
+    display: none;
+    gap: 8px;
+    padding: 6px;
+    border-radius: var(--radius-box);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
   }
 
-  /* PC / Desktop: >= 1025px */
-  @media (min-width: 1025px) {
-    html, body {
-      height: 100%;
-      overflow: hidden;
-    }
+  .left-pane-tab-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .left-pane-tab-btn.active {
+    background-color: var(--bg-elevated);
+    color: var(--text-heading);
+    border-color: var(--accent);
+  }
+
+  .left-setting-pane {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-panel);
+    padding: 16px;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 768px) {
+    html, body { height: 100%; overflow: hidden; }
 
     .app {
-      max-width: 1180px;
+      max-width: 1240px;
       height: 100dvh;
-      padding: 24px;
+      padding: 20px;
       display: grid;
       grid-template-columns: 360px 1fr;
-      grid-template-rows: 1fr;
-      gap: 20px;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
       align-items: stretch;
     }
 
-    .setting-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 13px;
-    }
+    .setting-btn,
+    .mobile-content-size-box { display: none; }
 
-    .setting-btn svg {
-      width: 18px;
-      height: 18px;
+    .left-pane-tabs {
+      display: flex;
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .reader-header {
       grid-column: 1;
-      grid-row: 1;
-      border-radius: 26px;
-      padding: 16px;
+      grid-row: 2;
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .left-setting-pane {
+      grid-column: 1;
+      grid-row: 2;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    body.left-tab-intro .reader-header { display: flex; }
+    body.left-tab-intro .left-setting-pane { display: none; }
+    body.left-tab-setting .reader-header { display: none; }
+    body.left-tab-setting .left-setting-pane { display: flex; }
+
+    .left-setting-pane .settings-tabs {
+      margin-top: 0;
+      padding-bottom: 8px;
+    }
+
+    .left-setting-pane #settingsPanelsRoot {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
       overflow: hidden;
     }
 
-    .ep-desc-box {
-      flex: 1;
-      min-height: 90px;
-      max-height: none;
+    .left-setting-pane .settings-panel { display: none; }
+    .left-setting-pane .settings-panel.active {
       display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: 6px;
       flex-direction: column;
+      overflow: hidden;
     }
 
-    .ep-desc-box .custom-scroll-viewport {
-      flex: 1;
+    .left-setting-pane .reset-modal-btn {
+      flex-shrink: 0;
+      margin-top: 4px;
     }
 
-    .ep-desc-text.collapsed {
-      display: block;
-      -webkit-line-clamp: unset;
-    }
-
-    #toggleEpDescBtn {
-      display: none !important;
-    }
+    .ep-desc-box { flex: 1; max-height: none; display: flex; flex-direction: column; }
+    .ep-desc-box .custom-scroll-viewport { flex: 1; }
+    .ep-desc-text.collapsed { display: block; -webkit-line-clamp: unset; }
+    #toggleEpDescBtn { display: none !important; }
 
     .reader-body-card {
       grid-column: 2;
-      grid-row: 1;
-      border-radius: 28px;
-      padding: 18px;
+      grid-row: 1 / 3;
+      border-radius: var(--radius-card);
       min-height: 0;
       overflow: hidden;
     }
 
-    .reader-scroll-area {
-      height: auto;
-      max-height: none;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .reader-scroll-viewport {
-      padding: 18px 24px 24px 20px;
-    }
+    .reader-scroll-area { height: auto; max-height: none; flex: 1; min-height: 0; }
   }
 
   @keyframes backdropFadeIn {
-    0% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
-    100% { opacity: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    0% { opacity: 0; backdrop-filter: blur(0px); }
+    100% { opacity: 1; backdrop-filter: blur(12px); }
   }
-
   @keyframes backdropFadeOut {
-    0% { opacity: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    100% { opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); }
+    0% { opacity: 1; backdrop-filter: blur(12px); }
+    100% { opacity: 0; backdrop-filter: blur(0px); }
   }
-
   @keyframes modalPopIn {
-    0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+    0% { opacity: 0; transform: translateY(16px) scale(0.96); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-
   @keyframes modalPopOut {
     0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(14px) scale(0.96); }
+    100% { opacity: 0; transform: translateY(12px) scale(0.96); }
   }
-
   @keyframes modalStaggerItem {
-    0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+    0% { opacity: 0; transform: translateY(8px) scale(0.99); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
@@ -743,8 +902,8 @@
     position: fixed;
     inset: 0;
     background-color: var(--backdrop-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -752,376 +911,127 @@
     z-index: 99;
   }
 
-  .modal-backdrop.open {
-    display: flex;
-    animation: backdropFadeIn 0.25s ease forwards;
-  }
+  .modal-backdrop.open { display: flex; animation: backdropFadeIn 0.2s ease forwards; }
+  .modal-backdrop.open .modal-box { animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .modal-backdrop.open .modal-stagger { opacity: 0; animation: modalStaggerItem 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: var(--ms-delay, 0ms); }
+  .modal-backdrop.closing { display: flex; pointer-events: none; animation: backdropFadeOut 0.18s ease forwards; }
+  .modal-backdrop.closing .modal-box { animation: modalPopOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-  .modal-backdrop.open .modal-box {
-    animation: modalPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .modal-backdrop.open .modal-stagger {
-    opacity: 0;
-    animation: modalStaggerItem 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: var(--ms-delay, 0ms);
-  }
-
-  .modal-backdrop.closing {
-    display: flex;
-    pointer-events: none;
-    animation: backdropFadeOut 0.22s ease forwards;
-  }
-
-  .modal-backdrop.closing .modal-box {
-    animation: modalPopOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  body.no-anim .modal-backdrop.open,
+  body.no-anim .modal-backdrop.open .modal-box,
+  body.no-anim .modal-backdrop.open .modal-stagger,
+  body.no-anim .modal-backdrop.closing,
+  body.no-anim .modal-backdrop.closing .modal-box {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .modal-box {
     width: 100%;
     max-width: 560px;
-    height: 490px;
-    max-height: 86dvh;
+    height: 540px;
+    max-height: 88dvh;
     overflow: hidden;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 28px;
+    border-radius: var(--radius-card);
     padding: 20px;
     color: var(--text-primary);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
   }
 
-  .modal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .modal-title {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text-heading);
-  }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0; }
+  .modal-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text-heading); }
 
   .close-icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 14px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-elevated);
-    color: var(--text-heading);
-    font-size: 1.15rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    width: 36px; height: 36px; border-radius: var(--radius-control);
+    border: 1px solid var(--border-color); background-color: var(--bg-elevated);
+    color: var(--text-heading); font-size: 1.15rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   }
 
   .settings-tabs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-subtle);
-    flex-wrap: wrap;
-    flex-shrink: 0;
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 12px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; flex-shrink: 0;
   }
 
   .settings-tab-btn {
-    height: 36px;
-    padding: 0 16px;
-    border-radius: 16px;
-    border: 1.5px solid var(--border-color);
-    background-color: var(--bg-main);
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
+    height: 34px; padding: 0 13px; border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-color); background-color: var(--surface-tint);
+    color: var(--text-muted); font-size: 0.8rem; font-weight: 700; cursor: pointer;
   }
 
-  .settings-tab-btn.active {
-    background-color: var(--bg-elevated);
-    color: var(--text-heading);
-    border-color: var(--accent);
-  }
+  .settings-tab-btn.active { background-color: var(--bg-elevated); color: var(--text-heading); border-color: var(--accent); }
 
-  .settings-panel {
-    display: none;
-    flex: 1;
+  #settingsPanelsRoot {
+    display: flex;
+    flex: 1 1 auto;
     min-height: 0;
-    margin-top: 12px;
+    flex-direction: column;
     overflow: hidden;
   }
 
-  .settings-panel.active {
-    display: flex;
-    flex-direction: column;
-  }
+  .settings-panel { display: none; flex: 1; min-height: 0; margin-top: 12px; overflow: hidden; }
+  .settings-panel.active { display: flex; flex-direction: column; }
+  .panel-inner-scroll { flex: 1; min-height: 0; padding-right: 10px; }
 
-  .panel-inner-scroll {
-    flex: 1;
-    min-height: 0;
-    padding-right: 12px;
-  }
-
-  .settings-panel.active .panel-stagger {
-    opacity: 0;
-    animation: modalStaggerItem 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: var(--ps-delay, 0ms);
-  }
-
-  .theme-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  @media (max-width: 520px) {
-    .theme-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .theme-grid { grid-template-columns: 1fr; } }
 
   .theme-choice-card {
-    border: 2px solid var(--border-color);
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    border-radius: 20px;
-    padding: 12px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
+    border: 2px solid var(--border-color); background-color: var(--surface-tint); color: var(--text-primary);
+    border-radius: var(--radius-box); padding: 12px; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700;
   }
 
-  .theme-choice-card.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.25);
-  }
+  .theme-choice-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25); }
+  .theme-badge-icon { width: 54px; height: 54px; border-radius: var(--radius-control); overflow: hidden; border: 1px solid rgba(128, 128, 128, 0.35); display: inline-flex; align-items: center; justify-content: center; }
 
-  .theme-badge-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid rgba(128, 128, 128, 0.35);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .font-stack-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .custom-font-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .custom-font-input { flex: 1; min-width: 0; height: 38px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background-color: var(--bg-card); color: var(--text-heading); padding: 0 14px; font-size: 0.86rem; }
+  .font-option-list { display: flex; flex-direction: column; gap: 8px; }
+  .font-choice-item { display: flex; align-items: center; gap: 8px; }
+  .font-choice-btn { flex: 1; min-width: 0; text-align: left; padding: 10px 14px; border-radius: var(--radius-control); border: 1.5px solid var(--border-color); background-color: var(--surface-tint); color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+  .font-choice-btn.active { border-color: var(--accent); background-color: var(--bg-elevated); color: var(--text-heading); }
+  .font-choice-name { font-size: 0.9rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .font-choice-sample { font-size: 0.82rem; color: var(--text-muted); }
+  .remove-font-btn { width: 36px; height: 36px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background-color: var(--bg-elevated); color: var(--text-muted); font-size: 1rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-  .font-stack-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .setting-section-title { font-size: 0.9rem; font-weight: 700; color: var(--text-heading); margin: 0 0 8px 0; }
+  .text-controls-stack { display: flex; flex-direction: column; gap: 12px; }
+  .control-box { background-color: var(--surface-tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-box); padding: 12px 14px; }
+  .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .style-toggle-btn { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--border-color); background-color: var(--bg-card); color: var(--text-primary); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .style-toggle-btn.active { border-color: var(--accent); background-color: var(--bg-elevated); color: var(--text-heading); }
 
-  .custom-font-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-top: 8px;
-  }
+  .color-palette { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .color-swatch { width: 32px; height: 32px; border-radius: var(--radius-control); border: 2px solid rgba(128, 128, 128, 0.45); cursor: pointer; }
+  .color-swatch.active { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 
-  .custom-font-input {
-    flex: 1;
-    min-width: 0;
-    height: 38px;
-    border-radius: 13px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-heading);
-    padding: 0 12px;
-    font-size: 0.86rem;
-  }
+  .zoom-control-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .zoom-num-input { width: 78px; height: 38px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background-color: var(--bg-card); color: var(--text-heading); text-align: center; font-size: 0.9rem; font-weight: 700; }
+  .small-btn { height: 36px; padding: 0 13px; border-radius: var(--radius-control); border: 1px solid var(--border-color); background-color: var(--bg-elevated); color: var(--text-heading); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
-  .font-option-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .font-choice-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .font-choice-btn {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-    padding: 10px 14px;
-    border-radius: 16px;
-    border: 1.5px solid var(--border-color);
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .font-choice-btn.active {
-    border-color: var(--accent);
-    background-color: var(--bg-elevated);
-    color: var(--text-heading);
-  }
-
-  .font-choice-name {
-    font-size: 0.9rem;
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .font-choice-sample {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .remove-font-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 13px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-elevated);
-    color: var(--text-muted);
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .setting-section-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--text-heading);
-    margin: 0 0 8px 0;
-  }
-
-  .text-controls-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .control-box {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 12px 14px;
-  }
-
-  .toggle-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .style-toggle-btn {
-    height: 36px;
-    padding: 0 15px;
-    border-radius: 14px;
-    border: 1.5px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-primary);
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .style-toggle-btn.active {
-    border-color: var(--accent);
-    background-color: var(--bg-elevated);
-    color: var(--text-heading);
-  }
-
-  .color-palette {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-
-  .color-swatch {
-    width: 32px;
-    height: 32px;
-    border-radius: 12px;
-    border: 2px solid rgba(128, 128, 128, 0.45);
-    cursor: pointer;
-  }
-
-  .color-swatch.active {
-    outline: 2.5px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .zoom-control-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-
-  .zoom-num-input {
-    width: 78px;
-    height: 38px;
-    border-radius: 13px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-heading);
-    text-align: center;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-
-  .small-btn {
-    height: 38px;
-    padding: 0 14px;
-    border-radius: 13px;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-elevated);
-    color: var(--text-heading);
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .close-modal-btn {
-    margin-top: 12px;
-    width: 100%;
-    padding: 12px;
-    border-radius: 18px;
-    border: none;
-    background-color: var(--btn-primary);
-    color: var(--btn-primary-text);
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
+  .modal-footer-actions { display: flex; gap: 8px; margin-top: 12px; flex-shrink: 0; }
+  .reset-modal-btn { padding: 12px 16px; border-radius: var(--radius-pill); border: 1px solid var(--warn-border); background-color: var(--warn-bg); color: var(--warn-text); font-weight: 700; cursor: pointer; }
+  .close-modal-btn { flex: 1; padding: 12px; border-radius: var(--radius-pill); border: none; background-color: var(--btn-primary); color: var(--btn-primary-text); font-weight: 700; cursor: pointer; }
 </style>
 </head>
-<body>
+<body class="left-tab-intro line-guide-on">
 
 <div class="intro-curtain" aria-hidden="true"></div>
 <div class="exit-curtain" id="exitCurtain" aria-hidden="true"></div>
 
 <div class="app">
+  <div class="left-pane-tabs light-glass stagger-ui" style="--ui-delay: 480ms;">
+    <button type="button" class="left-pane-tab-btn pressable active" id="leftTabIntroBtn">Giới thiệu</button>
+    <button type="button" class="left-pane-tab-btn pressable" id="leftTabSettingBtn">Setting</button>
+  </div>
+
   <header class="reader-header light-glass stagger-ui" style="--ui-delay: 520ms;">
     <div class="top-actions-row">
       <button type="button" class="back-menu-btn light-glass pressable" id="backMenuBtn">
@@ -1144,6 +1054,15 @@
       <span class="countdown-pill" id="episodeCountdown" style="display:none;"></span>
     </div>
 
+    <div class="mobile-content-size-box">
+      <span>Size nội dung: <strong id="mobileZoomLabel">100%</strong></span>
+      <div class="mobile-size-btns">
+        <button type="button" class="small-btn pressable" id="mobileZoomMinus">-</button>
+        <button type="button" class="small-btn pressable" id="mobileZoomPlus">+</button>
+        <button type="button" class="small-btn pressable" id="mobileZoomReset">100%</button>
+      </div>
+    </div>
+
     <div class="ep-desc-box custom-scroll-host" id="epDescBox" style="display:none;">
       <div class="custom-scroll-viewport" id="epDescViewport">
         <div class="ep-desc-text collapsed" id="epDescText"></div>
@@ -1155,6 +1074,8 @@
     </div>
   </header>
 
+  <aside class="left-setting-pane light-glass" id="leftSettingPane"></aside>
+
   <main class="reader-body-card light-glass stagger-ui" id="readerBodyCard" style="--ui-delay: 640ms;">
     <div class="reader-stats-bar">
       <span id="lineCountStat">Số dòng: 0</span>
@@ -1162,6 +1083,7 @@
       <span id="charCountStat">Số ký tự: 0</span>
     </div>
     <div class="reader-scroll-area custom-scroll-host" id="readerScrollArea">
+      <div class="reading-line-guide" id="readingLineGuide" aria-label="Thanh chỉ dòng"></div>
       <div class="custom-scroll-viewport reader-scroll-viewport" id="readerScrollViewport">
         <div class="reader-content" id="readerContent">
           <div class="status-msg">Đang tải nội dung...</div>
@@ -1174,9 +1096,8 @@
   </main>
 </div>
 
-<!-- Modal Cài đặt -->
 <div class="modal-backdrop" id="settingModal">
-  <div class="modal-box light-glass">
+  <div class="modal-box light-glass" id="settingModalBox">
     <div class="modal-top modal-stagger" style="--ms-delay: 40ms;">
       <h2 class="modal-title">Cài đặt đọc truyện</h2>
       <button type="button" class="close-icon-btn pressable" id="closeSettingIconBtn" aria-label="Đóng cài đặt">×</button>
@@ -1184,155 +1105,201 @@
 
     <div class="settings-tabs modal-stagger" style="--ms-delay: 95ms;">
       <button type="button" class="settings-tab-btn light-glass pressable active" data-stab="theme">Theme</button>
+      <button type="button" class="settings-tab-btn light-glass pressable" data-stab="ui">Giao diện</button>
       <button type="button" class="settings-tab-btn light-glass pressable" data-stab="font">Phông chữ</button>
       <button type="button" class="settings-tab-btn light-glass pressable" data-stab="text">Chữ</button>
+      <button type="button" class="settings-tab-btn light-glass pressable" data-stab="content">Nội dung</button>
     </div>
 
-    <div class="settings-panel active" id="spanel-theme">
-      <div class="custom-scroll-host" style="flex:1; min-height:0;">
-        <div class="custom-scroll-viewport panel-inner-scroll" id="themePanelViewport">
-          <div class="setting-section-title panel-stagger" style="--ps-delay: 40ms;">Chế độ giao diện</div>
-          <div class="theme-grid">
-            <button type="button" class="theme-choice-card light-glass pressable panel-stagger" style="--ps-delay: 85ms;" data-theme-choice="light">
-              <span class="theme-badge-icon">
-                <svg width="54" height="54" viewBox="0 0 54 54">
-                  <rect width="54" height="54" fill="#ffffff"></rect>
-                  <path d="M0 34 Q14 25 28 32 T54 30 L54 54 L0 54 Z" fill="#38bdf8"></path>
-                  <circle cx="38" cy="17" r="7" fill="#0ea5e9"></circle>
-                </svg>
-              </span>
-              <span>Sáng</span>
-            </button>
-
-            <button type="button" class="theme-choice-card light-glass pressable panel-stagger" style="--ps-delay: 130ms;" data-theme-choice="dark">
-              <span class="theme-badge-icon">
-                <svg width="54" height="54" viewBox="0 0 54 54">
-                  <rect width="54" height="54" fill="#1e222b"></rect>
-                  <circle cx="14" cy="15" r="1.7" fill="#e2e8f0"></circle>
-                  <circle cx="36" cy="12" r="1.3" fill="#cbd5e1"></circle>
-                  <circle cx="43" cy="26" r="1.8" fill="#f8fafc"></circle>
-                  <circle cx="22" cy="31" r="1.4" fill="#94a3b8"></circle>
-                  <circle cx="12" cy="40" r="1.6" fill="#e2e8f0"></circle>
-                  <circle cx="33" cy="41" r="1.5" fill="#cbd5e1"></circle>
-                </svg>
-              </span>
-              <span>Tối</span>
-            </button>
-
-            <button type="button" class="theme-choice-card light-glass pressable panel-stagger" style="--ps-delay: 175ms;" data-theme-choice="system">
-              <span class="theme-badge-icon">
-                <svg width="54" height="54" viewBox="0 0 54 54">
-                  <polygon points="0,0 54,0 0,54" fill="#ffffff"></polygon>
-                  <polygon points="54,0 54,54 0,54" fill="#0d1117"></polygon>
-                  <line x1="54" y1="0" x2="0" y2="54" stroke="#64748b" stroke-width="1.5"></line>
-                </svg>
-              </span>
-              <span>Theo hệ thống</span>
-            </button>
+    <div id="settingsPanelsRoot">
+      <div class="settings-panel active" id="spanel-theme">
+        <div class="custom-scroll-host" style="flex:1; min-height:0;">
+          <div class="custom-scroll-viewport panel-inner-scroll" id="themePanelViewport">
+            <div class="setting-section-title">Chế độ giao diện</div>
+            <div class="theme-grid">
+              <button type="button" class="theme-choice-card light-glass pressable" data-theme-choice="light">
+                <span class="theme-badge-icon"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#ffffff"></rect><path d="M0 34 Q14 25 28 32 T54 30 L54 54 L0 54 Z" fill="#38bdf8"></path><circle cx="38" cy="17" r="7" fill="#0ea5e9"></circle></svg></span>
+                <span>Sáng</span>
+              </button>
+              <button type="button" class="theme-choice-card light-glass pressable" data-theme-choice="dark">
+                <span class="theme-badge-icon"><svg width="54" height="54" viewBox="0 0 54 54"><rect width="54" height="54" fill="#0b101b"></rect><circle cx="14" cy="15" r="1.7" fill="#e2e8f0"></circle><circle cx="36" cy="12" r="1.3" fill="#cbd5e1"></circle><circle cx="43" cy="26" r="1.8" fill="#f8fafc"></circle><circle cx="22" cy="31" r="1.4" fill="#94a3b8"></circle><circle cx="12" cy="40" r="1.6" fill="#e2e8f0"></circle><circle cx="33" cy="41" r="1.5" fill="#cbd5e1"></circle></svg></span>
+                <span>Tối</span>
+              </button>
+              <button type="button" class="theme-choice-card light-glass pressable" data-theme-choice="system">
+                <span class="theme-badge-icon"><svg width="54" height="54" viewBox="0 0 54 54"><polygon points="0,0 54,0 0,54" fill="#ffffff"></polygon><polygon points="54,0 54,54 0,54" fill="#060911"></polygon><line x1="54" y1="0" x2="0" y2="54" stroke="#64748b" stroke-width="1.5"></line></svg></span>
+                <span>Theo hệ thống</span>
+              </button>
+            </div>
           </div>
+          <div class="mini-scrollbar-track" id="themeScrollTrack"><div class="mini-scrollbar-thumb" id="themeScrollThumb"></div></div>
         </div>
-        <div class="mini-scrollbar-track" id="themeScrollTrack">
-          <div class="mini-scrollbar-thumb" id="themeScrollThumb"></div>
+      </div>
+
+      <div class="settings-panel" id="spanel-ui">
+        <div class="custom-scroll-host" style="flex:1; min-height:0;">
+          <div class="custom-scroll-viewport panel-inner-scroll" id="uiPanelViewport">
+            <div class="text-controls-stack">
+              <div class="control-box">
+                <div class="setting-section-title">Giao diện kính lỏng</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleLiquidGlassBtn">Giao diện kính lỏng: Bật</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Bo góc</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleCornersBtn">Bo góc: Bật</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Animation</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleAnimationBtn">Animation: Bật</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Hiệu ứng</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleEffectsBtn">Hiệu ứng: Bật</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Thống kê bảng</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleStatsBtn">Số dòng & ký tự: Bật</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Khung nội dung</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleFramelessBtn">Bỏ khung nội dung: Tắt</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-scrollbar-track" id="uiScrollTrack"><div class="mini-scrollbar-thumb" id="uiScrollThumb"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-panel" id="spanel-font">
+        <div class="custom-scroll-host" style="flex:1; min-height:0;">
+          <div class="custom-scroll-viewport panel-inner-scroll" id="fontPanelViewport">
+            <div class="font-stack-wrap">
+              <div class="control-box">
+                <div class="setting-section-title">Thêm font thủ công</div>
+                <div class="custom-font-row">
+                  <input type="text" class="custom-font-input" id="customFontInput" placeholder="Nhập tên font (VD: Courier New, Arial...)">
+                  <button type="button" class="small-btn pressable" id="addCustomFontBtn">Thêm</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Danh sách phông chữ</div>
+                <div class="font-option-list" id="fontOptionList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-scrollbar-track" id="fontScrollTrack"><div class="mini-scrollbar-thumb" id="fontScrollThumb"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-panel" id="spanel-text">
+        <div class="custom-scroll-host" style="flex:1; min-height:0;">
+          <div class="custom-scroll-viewport panel-inner-scroll" id="textPanelViewport">
+            <div class="text-controls-stack">
+              <div class="control-box">
+                <div class="setting-section-title">Kiểu chữ</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleBoldBtn"><strong>Đậm chữ</strong></button>
+                  <button type="button" class="style-toggle-btn pressable" id="toggleItalicBtn"><em>Nghiêng chữ</em></button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="setting-section-title" style="margin:0;">Màu chữ</span>
+                  <button type="button" class="small-btn pressable" id="resetColorBtn">Đặt lại</button>
+                </div>
+                <div class="color-palette" id="colorPalette">
+                  <button type="button" class="color-swatch" data-color="#f8fafc" style="background:#f8fafc;" title="Trắng sáng"></button>
+                  <button type="button" class="color-swatch" data-color="#0f172a" style="background:#0f172a;" title="Đen đậm"></button>
+                  <button type="button" class="color-swatch" data-color="#fbbf24" style="background:#fbbf24;" title="Vàng ấm"></button>
+                  <button type="button" class="color-swatch" data-color="#4ade80" style="background:#4ade80;" title="Xanh lá dịu"></button>
+                  <button type="button" class="color-swatch" data-color="#7dd3fc" style="background:#7dd3fc;" title="Xanh trời"></button>
+                  <button type="button" class="color-swatch" data-color="#fda4af" style="background:#fda4af;" title="Hồng phấn"></button>
+                  <button type="button" class="color-swatch" data-color="#d8b4fe" style="background:#d8b4fe;" title="Tím nhạt"></button>
+                  <input type="color" id="customColorPicker" title="Chọn màu tùy ý" style="width:36px; height:32px; border:none; background:transparent; cursor:pointer;">
+                </div>
+              </div>
+              <div class="control-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="setting-section-title" style="margin:0;">Viền chữ</span>
+                  <button type="button" class="style-toggle-btn pressable" id="toggleStrokeBtn">Tắt</button>
+                </div>
+                <div class="zoom-control-row">
+                  <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Size viền:</span>
+                  <button type="button" class="small-btn pressable" id="strokeSizeMinus">-</button>
+                  <span id="strokeSizeLabel" style="font-size:0.84rem; font-weight:700; min-width:34px; text-align:center;">1px</span>
+                  <button type="button" class="small-btn pressable" id="strokeSizePlus">+</button>
+                </div>
+                <div class="color-palette" id="strokePalette">
+                  <button type="button" class="color-swatch" data-stroke="#000000" style="background:#000000;" title="Viền đen"></button>
+                  <button type="button" class="color-swatch" data-stroke="#ffffff" style="background:#ffffff;" title="Viền trắng"></button>
+                  <button type="button" class="color-swatch" data-stroke="#0f172a" style="background:#0f172a;" title="Viền xanh đậm"></button>
+                  <button type="button" class="color-swatch" data-stroke="#78350f" style="background:#78350f;" title="Viền nâu"></button>
+                  <button type="button" class="color-swatch" data-stroke="#1e3a8a" style="background:#1e3a8a;" title="Viền xanh dương"></button>
+                  <button type="button" class="color-swatch" data-stroke="#831843" style="background:#831843;" title="Viền hồng đậm"></button>
+                  <input type="color" id="strokeColorPicker" value="#000000" title="Chọn màu viền chữ" style="width:36px; height:32px; border:none; background:transparent; cursor:pointer;">
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Zoom cỡ chữ (%)</div>
+                <div class="zoom-control-row">
+                  <button type="button" class="small-btn pressable" id="zoomMinusBtn">-</button>
+                  <input type="number" class="zoom-num-input" id="zoomPercentInput" min="70" max="200" step="5" value="100">
+                  <button type="button" class="small-btn pressable" id="zoomPlusBtn">+</button>
+                  <button type="button" class="small-btn pressable" id="resetZoomBtn">100%</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Căn chữ</div>
+                <div class="toggle-row" id="alignButtons">
+                  <button type="button" class="style-toggle-btn pressable active" data-align="left">Trái</button>
+                  <button type="button" class="style-toggle-btn pressable" data-align="center">Giữa</button>
+                  <button type="button" class="style-toggle-btn pressable" data-align="right">Phải</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-scrollbar-track" id="textScrollTrack"><div class="mini-scrollbar-thumb" id="textScrollThumb"></div></div>
+        </div>
+      </div>
+
+      <div class="settings-panel" id="spanel-content">
+        <div class="custom-scroll-host" style="flex:1; min-height:0;">
+          <div class="custom-scroll-viewport panel-inner-scroll" id="contentPanelViewport">
+            <div class="text-controls-stack">
+              <div class="control-box">
+                <div class="setting-section-title">Hiệu ứng Stagger chữ</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleStaggerBtn">Stagger: Bật (hiện luôn khi tắt)</button>
+                </div>
+              </div>
+              <div class="control-box">
+                <div class="setting-section-title">Khung chỉ dòng đang đọc</div>
+                <div class="toggle-row">
+                  <button type="button" class="style-toggle-btn pressable" id="toggleLineGuideBtn">Khung chỉ dòng: Bật</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-scrollbar-track" id="contentScrollTrack"><div class="mini-scrollbar-thumb" id="contentScrollThumb"></div></div>
         </div>
       </div>
     </div>
 
-    <div class="settings-panel" id="spanel-font">
-      <div class="custom-scroll-host" style="flex:1; min-height:0;">
-        <div class="custom-scroll-viewport panel-inner-scroll" id="fontPanelViewport">
-          <div class="font-stack-wrap">
-            <div class="control-box panel-stagger" style="--ps-delay: 40ms;">
-              <div class="setting-section-title">Thêm font thủ công</div>
-              <div class="custom-font-row">
-                <input type="text" class="custom-font-input" id="customFontInput" placeholder="Nhập tên font (VD: Courier New, Arial...)">
-                <button type="button" class="small-btn pressable" id="addCustomFontBtn">Thêm</button>
-              </div>
-            </div>
-
-            <div class="control-box panel-stagger" style="--ps-delay: 95ms;">
-              <div class="setting-section-title">Danh sách phông chữ</div>
-              <div class="font-option-list" id="fontOptionList"></div>
-            </div>
-          </div>
-        </div>
-        <div class="mini-scrollbar-track" id="fontScrollTrack">
-          <div class="mini-scrollbar-thumb" id="fontScrollThumb"></div>
-        </div>
-      </div>
+    <div class="modal-footer-actions" id="modalFooterActions">
+      <button type="button" class="reset-modal-btn pressable" id="resetAllPrefsBtn">Đặt lại cài đặt</button>
+      <button type="button" class="close-modal-btn pressable" id="closeSettingBtn">Đóng</button>
     </div>
-
-    <div class="settings-panel" id="spanel-text">
-      <div class="custom-scroll-host" style="flex:1; min-height:0;">
-        <div class="custom-scroll-viewport panel-inner-scroll" id="textPanelViewport">
-          <div class="text-controls-stack">
-            <div class="control-box panel-stagger" style="--ps-delay: 40ms;">
-              <div class="setting-section-title">Kiểu chữ</div>
-              <div class="toggle-row">
-                <button type="button" class="style-toggle-btn pressable" id="toggleBoldBtn"><strong>Đậm chữ</strong></button>
-                <button type="button" class="style-toggle-btn pressable" id="toggleItalicBtn"><em>Nghiêng chữ</em></button>
-              </div>
-            </div>
-
-            <div class="control-box panel-stagger" style="--ps-delay: 90ms;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <span class="setting-section-title" style="margin:0;">Màu chữ</span>
-                <button type="button" class="small-btn pressable" id="resetColorBtn">Đặt lại</button>
-              </div>
-              <div class="color-palette" id="colorPalette">
-                <button type="button" class="color-swatch" data-color="#f0f6fc" style="background:#f0f6fc;" title="Trắng ngà"></button>
-                <button type="button" class="color-swatch" data-color="#1f2328" style="background:#1f2328;" title="Đen than"></button>
-                <button type="button" class="color-swatch" data-color="#fbbf24" style="background:#fbbf24;" title="Vàng ấm"></button>
-                <button type="button" class="color-swatch" data-color="#4ade80" style="background:#4ade80;" title="Xanh lá dịu"></button>
-                <button type="button" class="color-swatch" data-color="#7dd3fc" style="background:#7dd3fc;" title="Xanh trời"></button>
-                <button type="button" class="color-swatch" data-color="#fda4af" style="background:#fda4af;" title="Hồng phấn"></button>
-                <button type="button" class="color-swatch" data-color="#d8b4fe" style="background:#d8b4fe;" title="Tím nhạt"></button>
-                <input type="color" id="customColorPicker" title="Chọn màu tùy ý" style="width:36px; height:32px; border:none; background:transparent; cursor:pointer;">
-              </div>
-            </div>
-
-            <div class="control-box panel-stagger" style="--ps-delay: 115ms;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <span class="setting-section-title" style="margin:0;">Viền chữ</span>
-                <button type="button" class="style-toggle-btn pressable" id="toggleStrokeBtn">Tắt</button>
-              </div>
-              <div class="color-palette" id="strokePalette">
-                <button type="button" class="color-swatch" data-stroke="#000000" style="background:#000000;" title="Viền đen"></button>
-                <button type="button" class="color-swatch" data-stroke="#ffffff" style="background:#ffffff;" title="Viền trắng"></button>
-                <button type="button" class="color-swatch" data-stroke="#0f172a" style="background:#0f172a;" title="Viền xanh đậm"></button>
-                <button type="button" class="color-swatch" data-stroke="#78350f" style="background:#78350f;" title="Viền nâu"></button>
-                <button type="button" class="color-swatch" data-stroke="#1e3a8a" style="background:#1e3a8a;" title="Viền xanh dương"></button>
-                <button type="button" class="color-swatch" data-stroke="#831843" style="background:#831843;" title="Viền hồng đậm"></button>
-                <input type="color" id="strokeColorPicker" value="#000000" title="Chọn màu viền chữ" style="width:36px; height:32px; border:none; background:transparent; cursor:pointer;">
-              </div>
-            </div>
-
-            <div class="control-box panel-stagger" style="--ps-delay: 140ms;">
-              <div class="setting-section-title">Zoom cỡ chữ (%)</div>
-              <div class="zoom-control-row">
-                <button type="button" class="small-btn pressable" id="zoomMinusBtn">-</button>
-                <input type="number" class="zoom-num-input" id="zoomPercentInput" min="70" max="200" step="5" value="100">
-                <button type="button" class="small-btn pressable" id="zoomPlusBtn">+</button>
-                <button type="button" class="small-btn pressable" id="resetZoomBtn">100%</button>
-              </div>
-            </div>
-
-            <div class="control-box panel-stagger" style="--ps-delay: 190ms;">
-              <div class="setting-section-title">Căn chữ</div>
-              <div class="toggle-row" id="alignButtons">
-                <button type="button" class="style-toggle-btn pressable active" data-align="left">Trái</button>
-                <button type="button" class="style-toggle-btn pressable" data-align="center">Giữa</button>
-                <button type="button" class="style-toggle-btn pressable" data-align="right">Phải</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="mini-scrollbar-track" id="textScrollTrack">
-          <div class="mini-scrollbar-thumb" id="textScrollThumb"></div>
-        </div>
-      </div>
-    </div>
-
-    <button type="button" class="close-modal-btn pressable modal-stagger" style="--ms-delay: 160ms;" id="closeSettingBtn">Đóng</button>
   </div>
 </div>
 
@@ -1346,7 +1313,6 @@
     { name: 'Mặc định hệ thống', css: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' },
     { name: 'Cổ điển (Serif)', css: 'Georgia, "Times New Roman", serif' }
   ];
-
   const DEFAULT_FONT = BUILTIN_FONTS[0].css;
 
   const defaultPrefs = {
@@ -1356,8 +1322,17 @@
     color: '',
     strokeEnabled: false,
     strokeColor: '#000000',
+    strokeSize: 1,
     zoom: 100,
-    align: 'left'
+    align: 'left',
+    showStats: true,
+    framelessContent: false,
+    liquidGlassEnabled: true,
+    roundedCornersEnabled: true,
+    animationsEnabled: true,
+    effectsEnabled: true,
+    staggerEnabled: true,
+    lineGuideEnabled: true
   };
 
   function loadCustomFonts() {
@@ -1366,27 +1341,24 @@
       return Array.isArray(list) ? list.filter((item) => item && item.name && item.css) : [];
     } catch { return []; }
   }
-
   let customFonts = loadCustomFonts();
   function saveCustomFonts() { localStorage.setItem(CUSTOM_FONTS_KEY, JSON.stringify(customFonts)); }
 
   function loadReaderPrefs() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(READER_PREF_KEY) || '{}');
-      return { ...defaultPrefs, ...saved };
-    } catch { return { ...defaultPrefs }; }
+    try { return { ...defaultPrefs, ...JSON.parse(localStorage.getItem(READER_PREF_KEY) || '{}') }; }
+    catch { return { ...defaultPrefs }; }
   }
-
   let readerPrefs = loadReaderPrefs();
   function saveReaderPrefs() { localStorage.setItem(READER_PREF_KEY, JSON.stringify(readerPrefs)); }
 
-  function buildTextStrokeShadow(enabled, color) {
+  function buildTextStrokeShadow(enabled, color, sizePx) {
     if (!enabled) return 'none';
     const c = color || '#000000';
+    const s = Math.min(5, Math.max(1, Number(sizePx) || 1));
     return [
-      `-1px -1px 0 ${c}`, `0 -1px 0 ${c}`, `1px -1px 0 ${c}`,
-      `-1px 0 0 ${c}`, `1px 0 0 ${c}`,
-      `-1px 1px 0 ${c}`, `0 1px 0 ${c}`, `1px 1px 0 ${c}`
+      `${-s}px ${-s}px 0 ${c}`, `0 ${-s}px 0 ${c}`, `${s}px ${-s}px 0 ${c}`,
+      `${-s}px 0 0 ${c}`, `${s}px 0 0 ${c}`,
+      `${-s}px ${s}px 0 ${c}`, `0 ${s}px 0 ${c}`, `${s}px ${s}px 0 ${c}`
     ].join(', ');
   }
 
@@ -1421,11 +1393,9 @@
       btn.style.fontFamily = f.css;
       btn.innerHTML = `<span class="font-choice-name">${f.name} (Thủ công)</span><span class="font-choice-sample">Đọc truyện mượt mà — 123456</span>`;
       btn.onclick = () => { readerPrefs.font = f.css; saveReaderPrefs(); applyReaderPrefs(); };
-
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'remove-font-btn pressable';
-      delBtn.title = 'Xóa font thủ công này';
       delBtn.textContent = '×';
       delBtn.onclick = () => {
         const removedCss = customFonts[idx].css;
@@ -1434,39 +1404,81 @@
         if (readerPrefs.font === removedCss) { readerPrefs.font = DEFAULT_FONT; saveReaderPrefs(); }
         applyReaderPrefs();
       };
-      item.appendChild(btn);
-      item.appendChild(delBtn);
-      listEl.appendChild(item);
+      item.appendChild(btn); item.appendChild(delBtn); listEl.appendChild(item);
     });
   }
 
   function applyReaderPrefs() {
     const root = document.documentElement;
     const activeFont = readerPrefs.font || DEFAULT_FONT;
+    const strokeSize = Math.min(5, Math.max(1, Number(readerPrefs.strokeSize) || 1));
+    const clampedZoom = Math.min(200, Math.max(70, Number(readerPrefs.zoom) || 100));
+
     root.style.setProperty('--reader-font', activeFont);
     root.style.setProperty('--reader-weight', readerPrefs.bold ? '700' : '400');
     root.style.setProperty('--reader-style', readerPrefs.italic ? 'italic' : 'normal');
     root.style.setProperty('--reader-color', readerPrefs.color || 'var(--text-primary)');
-    root.style.setProperty('--reader-stroke', buildTextStrokeShadow(Boolean(readerPrefs.strokeEnabled), readerPrefs.strokeColor));
-    const clampedZoom = Math.min(200, Math.max(70, Number(readerPrefs.zoom) || 100));
+    root.style.setProperty('--reader-stroke', buildTextStrokeShadow(Boolean(readerPrefs.strokeEnabled), readerPrefs.strokeColor, strokeSize));
     root.style.setProperty('--reader-zoom', String(clampedZoom / 100));
     root.style.setProperty('--reader-align', readerPrefs.align || 'left');
 
+    document.body.classList.toggle('hide-stats', !readerPrefs.showStats);
+    document.body.classList.toggle('frameless-content', Boolean(readerPrefs.framelessContent));
+    document.body.classList.toggle('no-liquid-glass', !readerPrefs.liquidGlassEnabled);
+    document.body.classList.toggle('no-corners', !readerPrefs.roundedCornersEnabled);
+    document.body.classList.toggle('no-anim', !readerPrefs.animationsEnabled);
+    document.body.classList.toggle('no-effects', !readerPrefs.effectsEnabled);
+    document.body.classList.toggle('line-guide-on', Boolean(readerPrefs.lineGuideEnabled));
+    document.getElementById('readerContent').classList.toggle('no-stagger', !readerPrefs.staggerEnabled || !readerPrefs.animationsEnabled);
+
     renderFontList();
+    document.getElementById('mobileZoomLabel').textContent = `${clampedZoom}%`;
     document.getElementById('toggleBoldBtn').classList.toggle('active', Boolean(readerPrefs.bold));
     document.getElementById('toggleItalicBtn').classList.toggle('active', Boolean(readerPrefs.italic));
+
+    const liquidGlassBtn = document.getElementById('toggleLiquidGlassBtn');
+    liquidGlassBtn.classList.toggle('active', Boolean(readerPrefs.liquidGlassEnabled));
+    liquidGlassBtn.textContent = `Giao diện kính lỏng: ${readerPrefs.liquidGlassEnabled ? 'Bật' : 'Tắt'}`;
+
+    const cornersBtn = document.getElementById('toggleCornersBtn');
+    cornersBtn.classList.toggle('active', Boolean(readerPrefs.roundedCornersEnabled));
+    cornersBtn.textContent = `Bo góc: ${readerPrefs.roundedCornersEnabled ? 'Bật' : 'Tắt'}`;
+
+    const animBtn = document.getElementById('toggleAnimationBtn');
+    animBtn.classList.toggle('active', Boolean(readerPrefs.animationsEnabled));
+    animBtn.textContent = `Animation: ${readerPrefs.animationsEnabled ? 'Bật' : 'Tắt'}`;
+
+    const effectsBtn = document.getElementById('toggleEffectsBtn');
+    effectsBtn.classList.toggle('active', Boolean(readerPrefs.effectsEnabled));
+    effectsBtn.textContent = `Hiệu ứng: ${readerPrefs.effectsEnabled ? 'Bật' : 'Tắt'}`;
+
+    const statsBtn = document.getElementById('toggleStatsBtn');
+    statsBtn.classList.toggle('active', Boolean(readerPrefs.showStats));
+    statsBtn.textContent = `Số dòng & ký tự: ${readerPrefs.showStats ? 'Bật' : 'Tắt'}`;
+
+    const framelessBtn = document.getElementById('toggleFramelessBtn');
+    framelessBtn.classList.toggle('active', Boolean(readerPrefs.framelessContent));
+    framelessBtn.textContent = `Bỏ khung nội dung: ${readerPrefs.framelessContent ? 'Bật' : 'Tắt'}`;
+
+    const staggerBtn = document.getElementById('toggleStaggerBtn');
+    staggerBtn.classList.toggle('active', Boolean(readerPrefs.staggerEnabled));
+    staggerBtn.textContent = readerPrefs.staggerEnabled ? 'Stagger: Bật (hiện luôn khi tắt)' : 'Stagger: Tắt (đang hiện luôn)';
+
+    const guideBtn = document.getElementById('toggleLineGuideBtn');
+    guideBtn.classList.toggle('active', Boolean(readerPrefs.lineGuideEnabled));
+    guideBtn.textContent = `Khung chỉ dòng: ${readerPrefs.lineGuideEnabled ? 'Bật' : 'Tắt'}`;
 
     const strokeBtn = document.getElementById('toggleStrokeBtn');
     strokeBtn.classList.toggle('active', Boolean(readerPrefs.strokeEnabled));
     strokeBtn.textContent = readerPrefs.strokeEnabled ? 'Bật' : 'Tắt';
+    document.getElementById('strokeSizeLabel').textContent = `${strokeSize}px`;
 
     const strokePicker = document.getElementById('strokeColorPicker');
     if (strokePicker && /^#[0-9a-fA-F]{6}$/.test(readerPrefs.strokeColor || '')) strokePicker.value = readerPrefs.strokeColor;
 
     document.querySelectorAll('#strokePalette .color-swatch').forEach((swatch) => {
       const swColor = (swatch.getAttribute('data-stroke') || '').toLowerCase();
-      const activeColor = (readerPrefs.strokeColor || '').toLowerCase();
-      swatch.classList.toggle('active', Boolean(readerPrefs.strokeEnabled && swColor === activeColor));
+      swatch.classList.toggle('active', Boolean(readerPrefs.strokeEnabled && swColor === (readerPrefs.strokeColor || '').toLowerCase()));
     });
 
     const zoomInput = document.getElementById('zoomPercentInput');
@@ -1475,6 +1487,10 @@
     document.querySelectorAll('#alignButtons .style-toggle-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-align') === readerPrefs.align);
     });
+
+    const colorPicker = document.getElementById('customColorPicker');
+    const resolvedColor = readerPrefs.color || (getEffectiveTheme() === 'dark' ? '#f8fafc' : '#0f172a');
+    if (colorPicker && /^#[0-9a-fA-F]{6}$/.test(resolvedColor)) colorPicker.value = resolvedColor;
 
     document.querySelectorAll('#colorPalette .color-swatch').forEach((swatch) => {
       swatch.classList.toggle('active', readerPrefs.color && swatch.getAttribute('data-color').toLowerCase() === readerPrefs.color.toLowerCase());
@@ -1488,20 +1504,217 @@
     return (val === 'dark' || val === 'light' || val === 'system') ? val : 'system';
   }
 
-  function applyThemeMode(mode) {
+  function getEffectiveTheme(mode = getSavedThemeMode()) {
+    if (mode === 'dark' || mode === 'light') return mode;
+    return systemMedia.matches ? 'dark' : 'light';
+  }
+
+  function applyThemeMode(mode, syncTextColor = false) {
     localStorage.setItem(THEME_KEY, mode);
     if (mode === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', mode);
     document.querySelectorAll('.theme-choice-card').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === mode);
     });
+    if (syncTextColor) {
+      readerPrefs.color = getEffectiveTheme(mode) === 'dark' ? '#f8fafc' : '#0f172a';
+      saveReaderPrefs();
+      applyReaderPrefs();
+    }
   }
 
-  applyThemeMode(getSavedThemeMode());
+  function syncLeftPanePlacement() {
+    const leftSettingPane = document.getElementById('leftSettingPane');
+    const modalBox = document.getElementById('settingModalBox');
+    const tabsEl = modalBox.querySelector('.settings-tabs') || leftSettingPane.querySelector('.settings-tabs');
+    const panelsRoot = document.getElementById('settingsPanelsRoot');
+    const footerEl = document.getElementById('modalFooterActions');
+    const resetBtn = document.getElementById('resetAllPrefsBtn');
+
+    if (!tabsEl || !panelsRoot || !resetBtn) return;
+
+    if (window.innerWidth >= 768) {
+      if (tabsEl.parentElement !== leftSettingPane) leftSettingPane.appendChild(tabsEl);
+      if (panelsRoot.parentElement !== leftSettingPane) leftSettingPane.appendChild(panelsRoot);
+      if (resetBtn.parentElement !== leftSettingPane) leftSettingPane.appendChild(resetBtn);
+    } else {
+      if (tabsEl.parentElement !== modalBox) modalBox.insertBefore(tabsEl, footerEl);
+      if (panelsRoot.parentElement !== modalBox) modalBox.insertBefore(panelsRoot, footerEl);
+      if (resetBtn.parentElement !== footerEl) footerEl.insertBefore(resetBtn, document.getElementById('closeSettingBtn'));
+    }
+    requestAnimationFrame(syncAllScrollbars);
+  }
+
+  let hasVisitedSettingTab = false;
+
+  document.getElementById('leftTabIntroBtn').onclick = () => {
+    document.body.classList.add('no-pane-anim');
+    if (hasVisitedSettingTab) {
+      document.body.classList.add('skip-tab-stagger');
+      document.querySelectorAll('.stagger-word').forEach((w) => w.classList.add('fast-revealed'));
+    }
+    document.body.classList.remove('left-tab-setting');
+    document.body.classList.add('left-tab-intro');
+    document.getElementById('leftTabIntroBtn').classList.add('active');
+    document.getElementById('leftTabSettingBtn').classList.remove('active');
+    syncAllScrollbars();
+  };
+
+  document.getElementById('leftTabSettingBtn').onclick = () => {
+    document.body.classList.add('no-pane-anim');
+    hasVisitedSettingTab = true;
+    syncLeftPanePlacement();
+    document.body.classList.remove('left-tab-intro');
+    document.body.classList.add('left-tab-setting');
+    document.getElementById('leftTabSettingBtn').classList.add('active');
+    document.getElementById('leftTabIntroBtn').classList.remove('active');
+    syncAllScrollbars();
+  };
+
+  applyThemeMode(getSavedThemeMode(), false);
   applyReaderPrefs();
+  syncLeftPanePlacement();
   systemMedia.addEventListener('change', () => {
-    if (getSavedThemeMode() === 'system') applyThemeMode('system');
+    if (getSavedThemeMode() === 'system') applyThemeMode('system', true);
   });
+
+  function fastForwardStaggerToViewport() {
+    const container = document.getElementById('readerContent');
+    if (!container || container.classList.contains('no-stagger')) return;
+    const viewport = document.getElementById('readerScrollViewport');
+    const vRect = viewport ? viewport.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    const limitBottom = Math.min(window.innerHeight, vRect.bottom || window.innerHeight) + 90;
+
+    container.querySelectorAll('.stagger-word:not(.fast-revealed)').forEach((span) => {
+      const r = span.getBoundingClientRect();
+      if (r.top <= limitBottom) span.classList.add('fast-revealed');
+    });
+  }
+
+  /* Khung chỉ dòng: giữ 1s để mở khóa kéo tới đúng dòng */
+  const lineGuideEl = document.getElementById('readingLineGuide');
+  let lineGuideRaf = null;
+  let guideHoldTimer = null;
+  let guideArmed = false;
+  let guidePointerId = null;
+  let guideDragOffsetY = 0;
+  let guideRatio = 0;
+
+  function getGuideMetrics() {
+    const vp = document.getElementById('readerScrollViewport');
+    const area = document.getElementById('readerScrollArea');
+    const contentEl = document.getElementById('readerContent');
+    const computedFontSize = contentEl ? parseFloat(getComputedStyle(contentEl).fontSize) : 16;
+    const lineHeightPx = Math.max(30, Math.round(computedFontSize * 1.75));
+    const areaH = area ? area.clientHeight : 400;
+    const guideH = Math.min(lineHeightPx + 8, Math.max(36, areaH - 24));
+    const minTop = 14;
+    const maxTop = Math.max(minTop, areaH - guideH - 14);
+    return { vp, area, areaH, guideH, minTop, maxTop };
+  }
+
+  function applyGuideTop(topPos) {
+    if (!lineGuideEl) return;
+    const { guideH, minTop, maxTop } = getGuideMetrics();
+    const clampedTop = Math.min(maxTop, Math.max(minTop, topPos));
+    lineGuideEl.style.height = `${guideH}px`;
+    lineGuideEl.style.top = `${Math.round(clampedTop)}px`;
+    const span = Math.max(1, maxTop - minTop);
+    guideRatio = (clampedTop - minTop) / span;
+  }
+
+  function updateReadingLineGuide() {
+    if (!readerPrefs.lineGuideEnabled || !lineGuideEl) return;
+    const { vp, guideH, minTop, maxTop } = getGuideMetrics();
+    if (!vp) return;
+    if (guideArmed) {
+      lineGuideEl.style.height = `${guideH}px`;
+      return;
+    }
+    const maxScroll = Math.max(1, vp.scrollHeight - vp.clientHeight);
+    const ratio = vp.scrollHeight > vp.clientHeight ? Math.min(1, Math.max(0, vp.scrollTop / maxScroll)) : 0;
+    const topPos = minTop + ratio * (maxTop - minTop);
+    applyGuideTop(topPos);
+  }
+
+  function cancelGuideHold() {
+    if (guideHoldTimer) {
+      clearTimeout(guideHoldTimer);
+      guideHoldTimer = null;
+    }
+    if (lineGuideEl) {
+      lineGuideEl.classList.remove('holding');
+      lineGuideEl.style.setProperty('--hold-progress', '0');
+    }
+  }
+
+  function releaseGuideDrag() {
+    cancelGuideHold();
+    guideArmed = false;
+    guidePointerId = null;
+    if (lineGuideEl) lineGuideEl.classList.remove('armed');
+    updateReadingLineGuide();
+  }
+
+  if (lineGuideEl) {
+    lineGuideEl.addEventListener('pointerdown', (e) => {
+      if (!readerPrefs.lineGuideEnabled) return;
+      e.preventDefault();
+      e.stopPropagation();
+      guidePointerId = e.pointerId;
+      lineGuideEl.setPointerCapture(e.pointerId);
+      cancelGuideHold();
+      lineGuideEl.classList.add('holding');
+
+      guideHoldTimer = setTimeout(() => {
+        guideArmed = true;
+        lineGuideEl.classList.remove('holding');
+        lineGuideEl.classList.add('armed');
+        const rect = lineGuideEl.getBoundingClientRect();
+        guideDragOffsetY = e.clientY - rect.top;
+      }, 1000);
+    });
+
+    lineGuideEl.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== guidePointerId) return;
+      if (!guideArmed) {
+        if (Math.abs(e.movementY) > 10 || Math.abs(e.movementX) > 10) {
+          releaseGuideDrag();
+        }
+        return;
+      }
+      e.preventDefault();
+      const { vp, area } = getGuideMetrics();
+      if (!area) return;
+      const areaRect = area.getBoundingClientRect();
+      const nextTop = e.clientY - areaRect.top - guideDragOffsetY;
+      applyGuideTop(nextTop);
+
+      if (vp && vp.scrollHeight > vp.clientHeight) {
+        const maxScroll = vp.scrollHeight - vp.clientHeight;
+        vp.scrollTop = Math.round(guideRatio * maxScroll);
+        scheduleReadingEffects();
+      }
+    });
+
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((evName) => {
+      lineGuideEl.addEventListener(evName, (e) => {
+        if (e.pointerId === guidePointerId || evName === 'lostpointercapture') {
+          releaseGuideDrag();
+        }
+      });
+    });
+  }
+
+  function scheduleReadingEffects() {
+    fastForwardStaggerToViewport();
+    if (!lineGuideRaf) {
+      lineGuideRaf = requestAnimationFrame(() => {
+        updateReadingLineGuide();
+        lineGuideRaf = null;
+      });
+    }
+  }
 
   const UI_SETTLE_TIME_MS = 1120;
   const pageStartTime = performance.now();
@@ -1513,7 +1726,13 @@
 
   function triggerContentStaggerWhenReady(container) {
     if (!container) return;
-    container.classList.remove('stagger-ready');
+    if (!readerPrefs.staggerEnabled || !readerPrefs.animationsEnabled || hasVisitedSettingTab) {
+      container.classList.add('no-stagger', 'stagger-ready');
+      container.querySelectorAll('.stagger-word').forEach((w) => w.classList.add('fast-revealed'));
+      syncAllScrollbars();
+      return;
+    }
+    container.classList.remove('no-stagger', 'stagger-ready');
     const startNow = () => {
       requestAnimationFrame(() => {
         container.classList.add('stagger-ready');
@@ -1526,74 +1745,55 @@
 
   function attachMiniScrollbar(viewportEl, trackEl, thumbEl) {
     if (!viewportEl || !trackEl || !thumbEl) return null;
-    let hideTimer = null;
-    let isDragging = false;
-    let dragStartY = 0;
-    let dragStartScrollTop = 0;
+    let hideTimer = null, isDragging = false, dragStartY = 0, dragStartScrollTop = 0;
 
     function showTemporarily() {
       if (!trackEl.classList.contains('has-overflow')) return;
       trackEl.classList.add('visible');
       if (hideTimer) clearTimeout(hideTimer);
-      if (!isDragging) {
-        hideTimer = setTimeout(() => { if (!isDragging) trackEl.classList.remove('visible'); }, 2000);
-      }
+      if (!isDragging) hideTimer = setTimeout(() => { if (!isDragging) trackEl.classList.remove('visible'); }, 2000);
     }
 
     function sync() {
-      const scrollH = viewportEl.scrollHeight;
-      const clientH = viewportEl.clientHeight;
+      const scrollH = viewportEl.scrollHeight, clientH = viewportEl.clientHeight;
       const maxScroll = Math.max(0, scrollH - clientH);
-      if (maxScroll <= 2 || clientH <= 0) {
-        trackEl.classList.remove('has-overflow');
-        trackEl.classList.remove('visible');
-        return;
-      }
+      if (maxScroll <= 2 || clientH <= 0) { trackEl.classList.remove('has-overflow'); trackEl.classList.remove('visible'); return; }
       trackEl.classList.add('has-overflow');
       const trackH = Math.max(20, trackEl.clientHeight);
-      const ratio = clientH / scrollH;
-      const thumbH = Math.max(26, Math.min(trackH - 4, Math.round(trackH * ratio)));
-      const maxThumbTop = Math.max(0, trackH - thumbH);
-      const thumbTop = Math.round((viewportEl.scrollTop / maxScroll) * maxThumbTop);
+      const thumbH = Math.max(26, Math.min(trackH - 4, Math.round(trackH * (clientH / scrollH))));
+      const thumbTop = Math.round((viewportEl.scrollTop / maxScroll) * Math.max(0, trackH - thumbH));
       thumbEl.style.height = `${thumbH}px`;
       thumbEl.style.transform = `translateY(${thumbTop}px)`;
     }
 
-    viewportEl.addEventListener('scroll', () => { sync(); showTemporarily(); }, { passive: true });
+    viewportEl.addEventListener('scroll', () => { sync(); showTemporarily(); scheduleReadingEffects(); }, { passive: true });
     viewportEl.addEventListener('pointerdown', () => { sync(); showTemporarily(); }, { passive: true });
     viewportEl.addEventListener('touchstart', () => { sync(); showTemporarily(); }, { passive: true });
 
     thumbEl.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); e.stopPropagation();
-      sync(); isDragging = true; dragStartY = e.clientY; dragStartScrollTop = viewportEl.scrollTop;
-      thumbEl.classList.add('dragging'); showTemporarily();
-      thumbEl.setPointerCapture(e.pointerId);
+      e.preventDefault(); e.stopPropagation(); sync();
+      isDragging = true; dragStartY = e.clientY; dragStartScrollTop = viewportEl.scrollTop;
+      thumbEl.classList.add('dragging'); showTemporarily(); thumbEl.setPointerCapture(e.pointerId);
     });
 
     thumbEl.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const maxScroll = Math.max(0, viewportEl.scrollHeight - viewportEl.clientHeight);
       const trackH = Math.max(20, trackEl.clientHeight);
-      const thumbH = thumbEl.offsetHeight || 26;
-      const maxThumbTop = Math.max(1, trackH - thumbH);
-      const nextScroll = dragStartScrollTop + ((e.clientY - dragStartY) / maxThumbTop) * maxScroll;
-      viewportEl.scrollTop = Math.min(maxScroll, Math.max(0, nextScroll));
+      const maxThumbTop = Math.max(1, trackH - (thumbEl.offsetHeight || 26));
+      viewportEl.scrollTop = Math.min(maxScroll, Math.max(0, dragStartScrollTop + ((e.clientY - dragStartY) / maxThumbTop) * maxScroll));
       showTemporarily();
     });
 
     function endDrag(e) {
       if (!isDragging) return;
-      isDragging = false;
-      thumbEl.classList.remove('dragging');
-      if (e && e.pointerId !== undefined && thumbEl.hasPointerCapture(e.pointerId)) {
-        try { thumbEl.releasePointerCapture(e.pointerId); } catch {}
-      }
+      isDragging = false; thumbEl.classList.remove('dragging');
+      if (e && e.pointerId !== undefined && thumbEl.hasPointerCapture(e.pointerId)) { try { thumbEl.releasePointerCapture(e.pointerId); } catch {} }
       showTemporarily();
     }
 
     thumbEl.addEventListener('pointerup', endDrag);
     thumbEl.addEventListener('pointercancel', endDrag);
-
     const ctrl = { sync, showTemporarily };
     customScrollControllers.push(ctrl);
     return ctrl;
@@ -1602,12 +1802,18 @@
   attachMiniScrollbar(document.getElementById('epDescViewport'), document.getElementById('descScrollTrack'), document.getElementById('descScrollThumb'));
   attachMiniScrollbar(document.getElementById('readerScrollViewport'), document.getElementById('readerScrollTrack'), document.getElementById('readerScrollThumb'));
   attachMiniScrollbar(document.getElementById('themePanelViewport'), document.getElementById('themeScrollTrack'), document.getElementById('themeScrollThumb'));
+  attachMiniScrollbar(document.getElementById('uiPanelViewport'), document.getElementById('uiScrollTrack'), document.getElementById('uiScrollThumb'));
   attachMiniScrollbar(document.getElementById('fontPanelViewport'), document.getElementById('fontScrollTrack'), document.getElementById('fontScrollThumb'));
   attachMiniScrollbar(document.getElementById('textPanelViewport'), document.getElementById('textScrollTrack'), document.getElementById('textScrollThumb'));
+  attachMiniScrollbar(document.getElementById('contentPanelViewport'), document.getElementById('contentScrollTrack'), document.getElementById('contentScrollThumb'));
 
-  window.addEventListener('resize', syncAllScrollbars);
+  window.addEventListener('resize', () => { syncLeftPanePlacement(); syncAllScrollbars(); scheduleReadingEffects(); });
+  window.addEventListener('scroll', scheduleReadingEffects, { passive: true });
+  document.addEventListener('touchmove', scheduleReadingEffects, { passive: true });
+  document.addEventListener('wheel', scheduleReadingEffects, { passive: true });
 
   function updateGlowAtPoint(el, clientX, clientY) {
+    if (!readerPrefs.effectsEnabled || !readerPrefs.liquidGlassEnabled) return;
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     el.style.setProperty('--mx', `${clientX - rect.left}px`);
@@ -1615,32 +1821,23 @@
   }
 
   document.addEventListener('pointermove', (e) => {
-    const target = e.target.closest('.light-glass');
-    if (target) { updateGlowAtPoint(target, e.clientX, e.clientY); target.classList.add('glow-active'); }
+    if (!readerPrefs.effectsEnabled || !readerPrefs.liquidGlassEnabled) return;
+    const t = e.target.closest('.light-glass');
+    if (t) { updateGlowAtPoint(t, e.clientX, e.clientY); t.classList.add('glow-active'); }
   }, { passive: true });
-
   document.addEventListener('pointerdown', (e) => {
-    const target = e.target.closest('.light-glass');
-    if (target) { updateGlowAtPoint(target, e.clientX, e.clientY); target.classList.add('glow-active'); }
+    if (!readerPrefs.effectsEnabled || !readerPrefs.liquidGlassEnabled) return;
+    const t = e.target.closest('.light-glass');
+    if (t) { updateGlowAtPoint(t, e.clientX, e.clientY); t.classList.add('glow-active'); }
   }, { passive: true });
-
-  function releaseGlow(e) {
-    const target = e.target.closest ? e.target.closest('.light-glass') : null;
-    if (target) target.classList.remove('glow-active');
-  }
-
+  function releaseGlow(e) { const t = e.target.closest ? e.target.closest('.light-glass') : null; if (t) t.classList.remove('glow-active'); }
   document.addEventListener('pointerup', releaseGlow, { passive: true });
   document.addEventListener('pointercancel', releaseGlow, { passive: true });
   document.addEventListener('pointerleave', releaseGlow, { passive: true });
-  document.addEventListener('pointerout', (e) => {
-    const fromGlass = e.target.closest ? e.target.closest('.light-glass') : null;
-    const toGlass = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.light-glass') : null;
-    if (fromGlass && fromGlass !== toGlass) fromGlass.classList.remove('glow-active');
-  }, { passive: true });
 
   function navigateWithFadeOut(url) {
     const curtain = document.getElementById('exitCurtain');
-    if (!curtain) { window.location.href = url; return; }
+    if (!curtain || !readerPrefs.animationsEnabled) { window.location.href = url; return; }
     curtain.classList.add('active');
     setTimeout(() => { window.location.href = url; }, 370);
   }
@@ -1667,25 +1864,19 @@
   document.getElementById('backMenuBtn').onclick = () => navigateWithFadeOut(getBasePathPrefix() + 'index.html');
 
   const settingModal = document.getElementById('settingModal');
-
-  function replayModalStagger(containerEl) {
-    containerEl.querySelectorAll('.modal-stagger, .settings-panel.active .panel-stagger').forEach((el) => {
-      el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-    });
-  }
-
   function openModalAnimated(modalEl) {
+    syncLeftPanePlacement();
     modalEl.classList.remove('closing'); modalEl.classList.add('open');
-    replayModalStagger(modalEl); requestAnimationFrame(syncAllScrollbars);
+    requestAnimationFrame(syncAllScrollbars);
   }
-
   function closeModalAnimated(modalEl) {
     if (!modalEl.classList.contains('open') || modalEl.classList.contains('closing')) return;
+    if (!readerPrefs.animationsEnabled) { modalEl.classList.remove('open'); return; }
     modalEl.classList.add('closing');
     setTimeout(() => { modalEl.classList.remove('open'); modalEl.classList.remove('closing'); }, 225);
   }
 
-  document.getElementById('openSettingBtn').onclick = () => { applyThemeMode(getSavedThemeMode()); applyReaderPrefs(); openModalAnimated(settingModal); };
+  document.getElementById('openSettingBtn').onclick = () => { applyThemeMode(getSavedThemeMode(), false); applyReaderPrefs(); openModalAnimated(settingModal); };
   document.getElementById('closeSettingBtn').onclick = () => closeModalAnimated(settingModal);
   document.getElementById('closeSettingIconBtn').onclick = () => closeModalAnimated(settingModal);
   settingModal.onclick = (e) => { if (e.target === settingModal) closeModalAnimated(settingModal); };
@@ -1695,87 +1886,87 @@
       const tab = btn.getAttribute('data-stab');
       document.querySelectorAll('.settings-tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.settings-panel').forEach((panel) => {
-        panel.classList.remove('active');
-        if (panel.id === 'spanel-' + tab) {
-          panel.classList.add('active');
-          panel.querySelectorAll('.panel-stagger').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-        }
-      });
+      document.querySelectorAll('.settings-panel').forEach((panel) => panel.classList.toggle('active', panel.id === 'spanel-' + tab));
       requestAnimationFrame(syncAllScrollbars);
     };
   });
 
   document.querySelectorAll('.theme-choice-card').forEach((btn) => {
-    btn.onclick = () => applyThemeMode(btn.getAttribute('data-theme-choice'));
+    btn.onclick = () => applyThemeMode(btn.getAttribute('data-theme-choice'), true);
   });
+
+  document.getElementById('toggleLiquidGlassBtn').onclick = () => { readerPrefs.liquidGlassEnabled = !readerPrefs.liquidGlassEnabled; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleCornersBtn').onclick = () => { readerPrefs.roundedCornersEnabled = !readerPrefs.roundedCornersEnabled; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleAnimationBtn').onclick = () => {
+    readerPrefs.animationsEnabled = !readerPrefs.animationsEnabled;
+    saveReaderPrefs();
+    applyReaderPrefs();
+    if (!readerPrefs.animationsEnabled) {
+      document.querySelectorAll('#readerContent .stagger-word').forEach((w) => w.classList.add('fast-revealed'));
+    }
+  };
+  document.getElementById('toggleEffectsBtn').onclick = () => { readerPrefs.effectsEnabled = !readerPrefs.effectsEnabled; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleStatsBtn').onclick = () => { readerPrefs.showStats = !readerPrefs.showStats; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleFramelessBtn').onclick = () => { readerPrefs.framelessContent = !readerPrefs.framelessContent; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('toggleStaggerBtn').onclick = () => {
+    readerPrefs.staggerEnabled = !readerPrefs.staggerEnabled;
+    saveReaderPrefs();
+    applyReaderPrefs();
+    if (!readerPrefs.staggerEnabled) {
+      document.querySelectorAll('#readerContent .stagger-word').forEach((w) => w.classList.add('fast-revealed'));
+    }
+  };
+  document.getElementById('toggleLineGuideBtn').onclick = () => { readerPrefs.lineGuideEnabled = !readerPrefs.lineGuideEnabled; saveReaderPrefs(); applyReaderPrefs(); updateReadingLineGuide(); };
 
   function addCustomFontFromInput() {
     const input = document.getElementById('customFontInput');
-    if (!input) return;
-    const raw = input.value.trim();
+    const raw = (input?.value || '').trim();
     if (!raw) return;
     const cleanName = raw.replace(/^["']+|["']+$/g, '').trim();
-    if (!cleanName) return;
     const cssVal = /\s/.test(cleanName) && !cleanName.includes(',') ? `"${cleanName.replace(/"/g, '')}", sans-serif` : cleanName;
     if (!customFonts.some((item) => item.name.toLowerCase() === cleanName.toLowerCase() || item.css.toLowerCase() === cssVal.toLowerCase())) {
-      customFonts.push({ name: cleanName, css: cssVal });
-      saveCustomFonts();
+      customFonts.push({ name: cleanName, css: cssVal }); saveCustomFonts();
     }
-    readerPrefs.font = cssVal;
-    saveReaderPrefs();
-    input.value = '';
-    applyReaderPrefs();
+    readerPrefs.font = cssVal; saveReaderPrefs(); input.value = ''; applyReaderPrefs();
   }
-
   document.getElementById('addCustomFontBtn').onclick = addCustomFontFromInput;
-  document.getElementById('customFontInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); addCustomFontFromInput(); }
-  });
+  document.getElementById('customFontInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomFontFromInput(); } });
 
   document.getElementById('toggleBoldBtn').onclick = () => { readerPrefs.bold = !readerPrefs.bold; saveReaderPrefs(); applyReaderPrefs(); };
   document.getElementById('toggleItalicBtn').onclick = () => { readerPrefs.italic = !readerPrefs.italic; saveReaderPrefs(); applyReaderPrefs(); };
-  document.getElementById('toggleStrokeBtn').onclick = () => {
-    readerPrefs.strokeEnabled = !readerPrefs.strokeEnabled;
-    if (readerPrefs.strokeEnabled && !readerPrefs.strokeColor) readerPrefs.strokeColor = '#000000';
-    saveReaderPrefs(); applyReaderPrefs();
-  };
-  document.querySelectorAll('#strokePalette .color-swatch').forEach((swatch) => {
-    swatch.onclick = () => { readerPrefs.strokeColor = swatch.getAttribute('data-stroke') || '#000000'; readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
-  });
+  document.getElementById('toggleStrokeBtn').onclick = () => { readerPrefs.strokeEnabled = !readerPrefs.strokeEnabled; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('strokeSizeMinus').onclick = () => { readerPrefs.strokeSize = Math.max(1, (Number(readerPrefs.strokeSize) || 1) - 1); readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
+  document.getElementById('strokeSizePlus').onclick = () => { readerPrefs.strokeSize = Math.min(5, (Number(readerPrefs.strokeSize) || 1) + 1); readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
+  document.querySelectorAll('#strokePalette .color-swatch').forEach((s) => { s.onclick = () => { readerPrefs.strokeColor = s.getAttribute('data-stroke') || '#000000'; readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); }; });
   document.getElementById('strokeColorPicker').oninput = (e) => { readerPrefs.strokeColor = e.target.value; readerPrefs.strokeEnabled = true; saveReaderPrefs(); applyReaderPrefs(); };
-  document.querySelectorAll('#colorPalette .color-swatch').forEach((swatch) => {
-    swatch.onclick = () => { readerPrefs.color = swatch.getAttribute('data-color'); saveReaderPrefs(); applyReaderPrefs(); };
-  });
+  document.querySelectorAll('#colorPalette .color-swatch').forEach((s) => { s.onclick = () => { readerPrefs.color = s.getAttribute('data-color'); saveReaderPrefs(); applyReaderPrefs(); }; });
   document.getElementById('customColorPicker').oninput = (e) => { readerPrefs.color = e.target.value; saveReaderPrefs(); applyReaderPrefs(); };
   document.getElementById('resetColorBtn').onclick = () => { readerPrefs.color = ''; saveReaderPrefs(); applyReaderPrefs(); };
 
-  function setZoomValue(val) {
-    readerPrefs.zoom = Math.min(200, Math.max(70, Number(val) || 100));
-    saveReaderPrefs(); applyReaderPrefs();
-  }
-
+  function setZoomValue(val) { readerPrefs.zoom = Math.min(200, Math.max(70, Number(val) || 100)); saveReaderPrefs(); applyReaderPrefs(); updateReadingLineGuide(); }
   document.getElementById('zoomMinusBtn').onclick = () => setZoomValue((Number(readerPrefs.zoom) || 100) - 5);
   document.getElementById('zoomPlusBtn').onclick = () => setZoomValue((Number(readerPrefs.zoom) || 100) + 5);
   document.getElementById('resetZoomBtn').onclick = () => setZoomValue(100);
+  document.getElementById('mobileZoomMinus').onclick = () => setZoomValue((Number(readerPrefs.zoom) || 100) - 5);
+  document.getElementById('mobileZoomPlus').onclick = () => setZoomValue((Number(readerPrefs.zoom) || 100) + 5);
+  document.getElementById('mobileZoomReset').onclick = () => setZoomValue(100);
   document.getElementById('zoomPercentInput').onchange = (e) => setZoomValue(e.target.value);
+  document.querySelectorAll('#alignButtons .style-toggle-btn').forEach((btn) => { btn.onclick = () => { readerPrefs.align = btn.getAttribute('data-align'); saveReaderPrefs(); applyReaderPrefs(); }; });
 
-  document.querySelectorAll('#alignButtons .style-toggle-btn').forEach((btn) => {
-    btn.onclick = () => { readerPrefs.align = btn.getAttribute('data-align'); saveReaderPrefs(); applyReaderPrefs(); };
-  });
+  document.getElementById('resetAllPrefsBtn').onclick = () => {
+    readerPrefs = { ...defaultPrefs };
+    saveReaderPrefs();
+    applyThemeMode('system', true);
+    applyReaderPrefs();
+    updateReadingLineGuide();
+  };
 
   function extractTapBlocks(src) {
-    const blocks = [];
-    const headerRegex = /tap\s*=\s*"([^"]+)"\s*\{/g;
+    const blocks = [], headerRegex = /tap\s*=\s*"([^"]+)"\s*\{/g;
     let m;
     while ((m = headerRegex.exec(src)) !== null) {
-      const label = m[1].trim();
-      let depth = 1, i = headerRegex.lastIndex;
-      const start = i;
-      while (i < src.length && depth > 0) {
-        if (src[i] === '{') depth++; else if (src[i] === '}') depth--;
-        i++;
-      }
+      const label = m[1].trim(); let depth = 1, i = headerRegex.lastIndex, start = i;
+      while (i < src.length && depth > 0) { if (src[i] === '{') depth++; else if (src[i] === '}') depth--; i++; }
       if (depth === 0) { blocks.push({ label, body: src.slice(start, i - 1) }); headerRegex.lastIndex = i; }
     }
     return blocks;
@@ -1784,29 +1975,17 @@
   function parseMenuTxt(text) {
     const src = text.replace(/\r\n/g, '\n');
     const getVal = (key) => {
-      const quoted = src.match(new RegExp(`^${key}\\s*=\\s*"([^"]*)"`, 'm'));
-      if (quoted) return quoted[1].trim();
-      const unquoted = src.match(new RegExp(`^${key}\\s*=\\s*([^\\n]+)`, 'm'));
-      return unquoted ? unquoted[1].trim().replace(/^["']|["']$/g, '') : '';
+      const q = src.match(new RegExp(`^${key}\\s*=\\s*"([^"]*)"`, 'm'));
+      if (q) return q[1].trim();
+      const u = src.match(new RegExp(`^${key}\\s*=\\s*([^\\n]+)`, 'm'));
+      return u ? u[1].trim().replace(/^["']|["']$/g, '') : '';
     };
     const episodes = [];
     extractTapBlocks(src).forEach(({ label, body }) => {
-      const bodyWithoutMota = body.replace(/mota\s*\{[\s\S]*?\}/g, '');
-      const getField = (key) => {
-        const m = bodyWithoutMota.match(new RegExp(`^\\s*${key}\\s*:\\s*"?([^"\\n]+)"?`, 'm'));
-        return m ? m[1].trim() : '';
-      };
-      const epMotaMatch = body.match(/mota\s*\{([\s\S]*?)\}/);
-      episodes.push({
-        label,
-        ten: getField('ten'),
-        idtab: getField('idtab'),
-        mota: epMotaMatch ? epMotaMatch[1].trim() : '',
-        id: getField('id'),
-        link: getField('link'),
-        date: getField('date').split('-')[0].trim(),
-        dateon: getField('dateon').split('-')[0].trim()
-      });
+      const noMota = body.replace(/mota\s*\{[\s\S]*?\}/g, '');
+      const getField = (k) => { const m = noMota.match(new RegExp(`^\\s*${k}\\s*:\\s*"?([^"\\n]+)"?`, 'm')); return m ? m[1].trim() : ''; };
+      const epMota = body.match(/mota\s*\{([\s\S]*?)\}/);
+      episodes.push({ label, ten: getField('ten'), idtab: getField('idtab'), mota: epMota ? epMota[1].trim() : '', id: getField('id'), link: getField('link'), date: getField('date').split('-')[0].trim(), dateon: getField('dateon').split('-')[0].trim() });
     });
     return { name: getVal('name'), tacgia: getVal('tacgia'), episodes };
   }
@@ -1814,44 +1993,35 @@
   function parseDateOn(str) {
     const parts = str.trim().split('/');
     if (parts.length < 3) return null;
-    const day = parseInt(parts[0], 10), month = parseInt(parts[1], 10) - 1, year = parseInt(parts[2], 10);
-    let hour = 0, min = 0;
-    if (parts[3]) { const hm = parts[3].split(':'); hour = parseInt(hm[0] || '0', 10); min = parseInt(hm[1] || '0', 10); }
-    const d = new Date(year, month, day, hour, min, 0);
+    const d = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10), 0, 0, 0);
     return isNaN(d.getTime()) ? null : d;
   }
 
   function formatDurationParts(ms) {
-    const totalSec = Math.max(0, Math.floor(ms / 1000));
-    const d = Math.floor(totalSec / 86400);
-    const h = Math.floor((totalSec % 86400) / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-    return `${d}n ${String(h).padStart(2, '0')}g ${String(m).padStart(2, '0')}p ${String(s).padStart(2, '0')}s`;
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    return `${Math.floor(sec / 86400)}n ${String(Math.floor((sec % 86400) / 3600)).padStart(2, '0')}g ${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}p ${String(sec % 60).padStart(2, '0')}s`;
   }
 
   function updateStats(textContent, isHtml = false) {
-    const lineEl = document.getElementById('lineCountStat');
-    const charEl = document.getElementById('charCountStat');
+    const lineEl = document.getElementById('lineCountStat'), charEl = document.getElementById('charCountStat');
     if (!textContent) { lineEl.textContent = 'Số dòng: 0'; charEl.textContent = 'Số ký tự: 0'; return; }
     let plain = textContent;
     if (isHtml) { const tmp = document.createElement('div'); tmp.innerHTML = textContent.replace(/<br\s*\/?>/gi, '\n'); plain = tmp.textContent || ''; }
-    const normalized = plain.replace(/\r\n/g, '\n');
-    lineEl.textContent = `Số dòng: ${normalized.length === 0 ? 0 : normalized.split('\n').length}`;
-    charEl.textContent = `Số ký tự: ${normalized.replace(/\n/g, '').length}`;
+    const norm = plain.replace(/\r\n/g, '\n');
+    lineEl.textContent = `Số dòng: ${norm.length === 0 ? 0 : norm.split('\n').length}`;
+    charEl.textContent = `Số ký tự: ${norm.replace(/\n/g, '').length}`;
   }
 
   function countWordsInSource(rawText, isHtml) {
     let plain = rawText || '';
     if (isHtml) { const tmp = document.createElement('div'); tmp.innerHTML = plain; plain = tmp.textContent || ''; }
-    const matches = plain.trim().match(/\S+/g);
-    return matches ? matches.length : 0;
+    const m = plain.trim().match(/\S+/g);
+    return m ? m.length : 0;
   }
 
   function computeStepMsByLength(wordCount) {
-    const clampedWords = Math.max(1, Math.min(600, wordCount));
-    const t = (clampedWords - 1) / 599;
-    return Math.max(5, Math.min(80, 75 * Math.pow(6 / 75, t)));
+    const t = (Math.max(1, Math.min(600, wordCount)) - 1) / 599;
+    return Math.max(3, Math.min(36, 36 * Math.pow(3 / 36, t)));
   }
 
   function appendStaggeredWords(parentEl, text, state) {
@@ -1860,8 +2030,8 @@
       if (/^\s+$/.test(tok)) parentEl.appendChild(document.createTextNode(tok));
       else {
         const span = document.createElement('span');
-        span.className = 'stagger-word';
-        span.style.setProperty('--w-delay', `${Math.round(state.idx * state.stepMs)}ms`);
+        span.className = 'stagger-word' + ((!readerPrefs.staggerEnabled || !readerPrefs.animationsEnabled || hasVisitedSettingTab) ? ' fast-revealed' : '');
+        span.style.setProperty('--w-delay', `${Math.min(450, Math.round(state.idx * state.stepMs))}ms`);
         span.textContent = tok;
         parentEl.appendChild(span);
         state.idx += 1;
@@ -1876,8 +2046,7 @@
     const state = { idx: 0, stepMs: computeStepMsByLength(countWordsInSource(rawText, isHtml)) };
 
     if (isHtml) {
-      const temp = document.createElement('div');
-      temp.innerHTML = rawText;
+      const temp = document.createElement('div'); temp.innerHTML = rawText;
       const walk = (srcNode, dstParent) => {
         Array.from(srcNode.childNodes).forEach((child) => {
           if (child.nodeType === Node.TEXT_NODE) appendStaggeredWords(dstParent, child.textContent || '', state);
@@ -1898,108 +2067,58 @@
   }
 
   async function loadEpisodeContentFile(ep, basePrefix) {
-    const candidates = [];
-    if (ep.link) candidates.push(ep.link);
-    if (ep.id) candidates.push(`${ep.id}.txt`, `${ep.id}.html`, `${ep.id}.md`);
+    const candidates = [...(ep.link ? [ep.link] : []), ...(ep.id ? [`${ep.id}.txt`, `${ep.id}.html`, `${ep.id}.md`] : [])];
     for (const relPath of candidates) {
       const fullUrl = /^https?:\/\//i.test(relPath) || relPath.startsWith('/') ? relPath : basePrefix + relPath;
-      try {
-        const res = await fetch(fullUrl + (fullUrl.includes('?') ? '&' : '?') + 'v=' + Date.now());
-        if (res.ok) return await res.text();
-      } catch {}
+      try { const res = await fetch(fullUrl + (fullUrl.includes('?') ? '&' : '?') + 'v=' + Date.now()); if (res.ok) return await res.text(); } catch {}
     }
     throw new Error('Hiện chưa có nội dung cho tập này.');
   }
 
-  let countdownTimer = null;
-
   async function initReader() {
-    const epId = getEpisodeIdFromUrl();
-    const basePrefix = getBasePathPrefix();
-    const contentEl = document.getElementById('readerContent');
-
+    const epId = getEpisodeIdFromUrl(), basePrefix = getBasePathPrefix(), contentEl = document.getElementById('readerContent');
     try {
       const res = await fetch(basePrefix + 'menu.txt?v=' + Date.now());
       if (!res.ok) throw new Error('Không thể tải dữ liệu truyện.');
       const menuData = parseMenuTxt(await res.text());
-
-      const storyTitle = menuData.name || 'Truyện';
-      const authorName = menuData.tacgia || 'Ẩn danh';
-      document.getElementById('storyMiniTitle').textContent = storyTitle;
-      document.getElementById('episodeAuthor').textContent = `Tác giả: ${authorName}`;
+      document.getElementById('storyMiniTitle').textContent = menuData.name || 'Truyện';
+      document.getElementById('episodeAuthor').textContent = `Tác giả: ${menuData.tacgia || 'Ẩn danh'}`;
 
       const ep = menuData.episodes.find((item) => item.id === epId);
       if (!ep) {
-        document.title = storyTitle;
         document.getElementById('episodeBigTitle').textContent = 'Không tìm thấy tập';
         contentEl.innerHTML = `<div class="status-msg">Tập bạn chọn hiện không tồn tại hoặc chưa được mở.</div>`;
-        updateStats('', false);
-        requestAnimationFrame(syncAllScrollbars);
         return;
       }
 
       const epTitleFull = `${ep.label}${ep.ten ? ' - ' + ep.ten : ''}`;
-      document.title = `${epTitleFull} | ${storyTitle}`;
+      document.title = `${epTitleFull} | ${menuData.name || 'Truyện'}`;
       document.getElementById('episodeBigTitle').textContent = epTitleFull;
       document.getElementById('episodeDate').textContent = ep.date ? `Ngày đăng: ${ep.date}` : '';
 
       if (ep.mota) {
-        const descBox = document.getElementById('epDescBox');
-        const descText = document.getElementById('epDescText');
-        const toggleBtn = document.getElementById('toggleEpDescBtn');
-        descBox.style.display = 'block';
-        descText.textContent = ep.mota;
-        requestAnimationFrame(() => {
-          if (descText.scrollHeight > descText.clientHeight + 2) toggleBtn.style.display = 'inline-block';
-          syncAllScrollbars();
-        });
-        toggleBtn.onclick = () => {
-          const isCollapsed = descText.classList.toggle('collapsed');
-          toggleBtn.textContent = isCollapsed ? 'Xem thêm' : 'Thu gọn';
-          requestAnimationFrame(syncAllScrollbars);
-        };
+        const descBox = document.getElementById('epDescBox'), descText = document.getElementById('epDescText'), toggleBtn = document.getElementById('toggleEpDescBtn');
+        descBox.style.display = 'block'; descText.textContent = ep.mota;
+        requestAnimationFrame(() => { if (descText.scrollHeight > descText.clientHeight + 2) toggleBtn.style.display = 'inline-block'; syncAllScrollbars(); });
+        toggleBtn.onclick = () => { const isCollapsed = descText.classList.toggle('collapsed'); toggleBtn.textContent = isCollapsed ? 'Xem thêm' : 'Thu gọn'; requestAnimationFrame(syncAllScrollbars); };
       }
 
-      const targetDate = ep.dateon ? parseDateOn(ep.dateon) : null;
-      const cdEl = document.getElementById('episodeCountdown');
-
-      const renderLockedOrContent = async () => {
-        const now = Date.now();
-        if (targetDate && now < targetDate.getTime()) {
-          const upcomingText = `Tập này sắp được ra mắt sau ${formatDurationParts(targetDate.getTime() - now)}`;
-          cdEl.style.display = 'inline-block'; cdEl.classList.remove('opened'); cdEl.textContent = upcomingText;
-          contentEl.innerHTML = `<div class="locked-panel">${upcomingText}</div>`;
-          updateStats(upcomingText, false);
-          requestAnimationFrame(syncAllScrollbars);
-          return false;
-        }
-        if (targetDate) { cdEl.style.display = 'inline-block'; cdEl.classList.add('opened'); cdEl.textContent = 'Đã mở khóa'; }
-        const rawText = await loadEpisodeContentFile(ep, basePrefix);
-        renderStaggeredText(contentEl, rawText, /<[a-z][\s\S]*>/i.test(rawText));
-        return true;
-      };
-
-      const unlocked = await renderLockedOrContent();
-      if (!unlocked && targetDate) {
-        countdownTimer = setInterval(async () => {
-          const now = Date.now();
-          if (now < targetDate.getTime()) {
-            const upcomingText = `Tập này sắp được ra mắt sau ${formatDurationParts(targetDate.getTime() - now)}`;
-            cdEl.textContent = upcomingText;
-            const panel = contentEl.querySelector('.locked-panel');
-            if (panel) panel.textContent = upcomingText;
-          } else {
-            clearInterval(countdownTimer);
-            try { await renderLockedOrContent(); }
-            catch (err) { contentEl.innerHTML = `<div class="status-msg">${err.message}</div>`; requestAnimationFrame(syncAllScrollbars); }
-          }
-        }, 1000);
+      const targetDate = ep.dateon ? parseDateOn(ep.dateon) : null, cdEl = document.getElementById('episodeCountdown');
+      if (targetDate && Date.now() < targetDate.getTime()) {
+        const txt = `Tập này sắp được ra mắt sau ${formatDurationParts(targetDate.getTime() - Date.now())}`;
+        cdEl.style.display = 'inline-block'; cdEl.classList.remove('opened'); cdEl.textContent = txt;
+        contentEl.innerHTML = `<div class="locked-panel">${txt}</div>`;
+        updateStats(txt, false);
+        return;
       }
+      if (targetDate) { cdEl.style.display = 'inline-block'; cdEl.classList.add('opened'); cdEl.textContent = 'Đã mở khóa'; }
+
+      const rawText = await loadEpisodeContentFile(ep, basePrefix);
+      renderStaggeredText(contentEl, rawText, /<[a-z][\s\S]*>/i.test(rawText));
+      updateReadingLineGuide();
     } catch (err) {
       document.getElementById('episodeBigTitle').textContent = 'Không thể tải dữ liệu';
       contentEl.innerHTML = `<div class="status-msg">${err.message}</div>`;
-      updateStats('', false);
-      requestAnimationFrame(syncAllScrollbars);
     }
   }
 
